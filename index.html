@@ -3,64 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>কাঁকশিয়ালী | ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</title>
+    <title>কাঁকশিয়ালী | ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f8fa;
             color: #0f172a;
         }
-        .hero-gradient {
-            background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e293b 100%);
+        .uni-hero {
+            background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16), transparent 45%),
+                        linear-gradient(135deg, #07192f 0%, #0b2942 52%, #06392f 100%);
         }
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
         }
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .academic-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
-        .card-hover:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        .academic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px -12px rgba(7, 25, 47, 0.12);
+            border-color: #0f766e;
+        }
+        .filter-btn.active {
+            background-color: #0b2942;
+            color: #ffffff;
+            border-color: #0b2942;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-600 selection:text-white">
+<body class="antialiased selection:bg-teal-700 selection:text-white">
 
-    <!-- Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <!-- Top Academic Strip -->
+    <div class="bg-[#07192f] text-slate-300 text-xs py-2 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span>
+            <span class="text-emerald-300 font-medium">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 glass-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo & Brand -->
-                <a href="#" class="flex items-center space-x-3">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-700 flex items-center justify-center text-white font-bold text-2xl shadow-md">
+                <!-- Brand -->
+                <a href="#" class="flex items-center space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#0b2942] text-emerald-300 border border-emerald-400/30 flex items-center justify-center font-bold text-2xl shadow-sm">
                         কাঁ
                     </div>
                     <div>
-                        <span class="block text-xl font-bold text-slate-900 leading-tight">কাঁকশিয়ালী</span>
-                        <span class="block text-xs font-medium text-emerald-700">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলা</span>
+                        <span class="block text-xl font-bold text-[#07192f] tracking-tight leading-none">কাঁকশিয়ালী</span>
+                        <span class="block text-xs font-medium text-teal-800 mt-1">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলা</span>
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center space-x-8 text-base font-medium text-slate-700">
-                    <a href="#about" class="hover:text-emerald-700 transition">আমাদের সম্পর্কে</a>
-                    <a href="#events" class="hover:text-emerald-700 transition">কার্যক্রম ও ইভেন্ট</a>
-                    <a href="#committee" class="hover:text-emerald-700 transition">কার্যনির্বাহী কমিটি</a>
-                    <a href="#notices" class="hover:text-emerald-700 transition">নোটিশ বোর্ড</a>
-                    <a href="#join" class="px-5 py-2.5 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition shadow-sm">
-                        যুক্ত হোন
+                <!-- Desktop Nav -->
+                <nav class="hidden xl:flex items-center space-x-7 text-[15px] font-semibold text-slate-700">
+                    <a href="#about" class="hover:text-teal-800 transition">পরিচিতি</a>
+                    <a href="#constitution" class="hover:text-teal-800 transition">গঠনতন্ত্র</a>
+                    <a href="#committee" class="hover:text-teal-800 transition">রানিং কমিটি</a>
+                    <a href="#events" class="hover:text-teal-800 transition">কার্যক্রম</a>
+                    <a href="#notices" class="hover:text-teal-800 transition">নোটিশ</a>
+                    <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-[#0b2942] hover:bg-teal-900 text-white font-semibold transition shadow-sm">
+                        সদস্য ফর্ম
                     </a>
                 </nav>
 
-                <!-- Mobile Menu Button -->
-                <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                <!-- Mobile Button -->
+                <button id="menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="মেনু খুলুন">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -68,266 +86,457 @@
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
-            <a href="#about" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">আমাদের সম্পর্কে</a>
-            <a href="#events" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">কার্যক্রম ও ইভেন্ট</a>
-            <a href="#committee" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">কার্যনির্বাহী কমিটি</a>
-            <a href="#notices" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">নোটিশ বোর্ড</a>
-            <a href="#join" class="block text-center py-2.5 rounded-xl bg-emerald-700 text-white font-semibold">সদস্য হিসেবে যুক্ত হোন</a>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-2.5">
+            <a href="#about" class="block py-2 text-slate-700 font-semibold hover:text-teal-800">পরিচিতি</a>
+            <a href="#constitution" class="block py-2 text-slate-700 font-semibold hover:text-teal-800">গঠনতন্ত্র</a>
+            <a href="#committee" class="block py-2 text-slate-700 font-semibold hover:text-teal-800">রানিং কমিটি (২০২৬–২০২৭)</a>
+            <a href="#events" class="block py-2 text-slate-700 font-semibold hover:text-teal-800">কার্যক্রম ও ইভেন্ট</a>
+            <a href="#notices" class="block py-2 text-slate-700 font-semibold hover:text-teal-800">নোটিশ বোর্ড</a>
+            <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-lg bg-[#0b2942] text-white font-semibold mt-2">
+                সদস্য সংগ্রহ ফর্ম পূরণ করুন
+            </a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-gradient pt-36 pb-24 text-white relative overflow-hidden">
+    <section class="uni-hero text-white pt-20 pb-28 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-3xl">
-                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-sm font-medium mb-6">
-                    <span>শিক্ষাবর্ষ ২০২৬–২০২৭</span>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-emerald-200 text-xs sm:text-sm font-medium mb-6">
+                    <span>স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span>
                     <span>•</span>
-                    <span>ঢাকা বিশ্ববিদ্যালয়</span>
+                    <span>সেশন ২০২৬–২০২৭</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                    শিকড়ের টানে, প্রাণের বন্ধনে <span class="text-emerald-400">কাঁকশিয়ালী</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.18] tracking-tight mb-6">
+                    শিকড়ের টানে, প্রাণের বন্ধনে <span class="text-emerald-300">কাঁকশিয়ালী</span>
                 </h1>
-                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-10">
-                    সাতক্ষীরা জেলার কালিগঞ্জ উপজেলা থেকে ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত বর্তমান ও প্রাক্তন শিক্ষার্থীদের ঐক্য, ভ্রাতৃত্ববোধ, ক্যারিয়ার উন্নয়ন এবং সামাজিক দায়বদ্ধতার সম্মিলিত প্ল্যাটফর্ম।
+                <p class="text-lg sm:text-xl text-slate-200/90 leading-relaxed mb-9">
+                    ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের পারস্পরিক পরিচিতি, সৌহার্দ্য, ভ্রাতৃত্ববোধ, ভর্তি ও আবাসন সহায়তা এবং শিক্ষার আলোয় কালিগঞ্জকে আলোকিত করার সম্মিলিত প্রয়াস।
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#join" class="px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base transition shadow-lg">
-                        নতুন সদস্য নিবন্ধন
+                    <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#07192f] font-bold text-base transition shadow-md">
+                        সদস্য সংগ্রহ ফর্ম
                     </a>
-                    <a href="#events" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base transition">
-                        সাম্প্রতিক আয়োজন দেখুন
+                    <a href="#committee" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-base transition">
+                        রানিং কমিটি দেখুন
+                    </a>
+                    <a href="#constitution" class="px-7 py-3.5 rounded-lg border border-white/20 hover:bg-white/10 text-slate-200 font-semibold text-base transition">
+                        গঠনতন্ত্র
                     </a>
                 </div>
             </div>
         </div>
-        <!-- Decorative Circle -->
-        <div class="hidden lg:block absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
     </section>
 
-    <!-- Highlights Bar -->
+    <!-- Key Pillars Strip -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
-                <div class="text-3xl font-bold text-emerald-700">ঐক্য</div>
-                <div class="text-sm text-slate-600 mt-1">কালিগঞ্জের শিক্ষার্থীদের মিলনমেলা</div>
+            <div class="academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-800">মূলনীতি</div>
+                <div class="text-2xl font-bold text-[#07192f] mt-1">অরাজনৈতিক ও স্বাধীন</div>
+                <p class="text-sm text-slate-600 mt-1">কোনো অঙ্গসংগঠন নেই; গঠনতন্ত্রই প্রধান</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
-                <div class="text-3xl font-bold text-emerald-700">সহযোগিতা</div>
-                <div class="text-sm text-slate-600 mt-1">ভর্তি ও আবাসন দিকনির্দেশনা</div>
+            <div class="academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-800">শিক্ষার্থী সহায়তা</div>
+                <div class="text-2xl font-bold text-[#07192f] mt-1">ভর্তি, বিষয় ও হল</div>
+                <p class="text-sm text-slate-600 mt-1">নবীনদের দিকনির্দেশনা ও মেধাবী সহায়তা</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
-                <div class="text-3xl font-bold text-emerald-700">ক্যারিয়ার</div>
-                <div class="text-sm text-slate-600 mt-1">কর্মশালা ও অ্যালামনাই নেটওয়ার্ক</div>
+            <div class="academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-800">সাংগঠনিক কাঠামো</div>
+                <div class="text-2xl font-bold text-[#07192f] mt-1">১৫ সদস্যের ভিত্তি</div>
+                <p class="text-sm text-slate-600 mt-1">সাধারণ সভায় জবাবদিহিমূলক পরিচালনা</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
-                <div class="text-3xl font-bold text-emerald-700">সামাজিকতা</div>
-                <div class="text-sm text-slate-600 mt-1">উপজেলা পর্যায়ে শিক্ষামূলক উদ্যোগ</div>
+            <div class="academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-800">শিকড়ের অঙ্গীকার</div>
+                <div class="text-2xl font-bold text-[#07192f] mt-1">আলোয় উদ্ভাসিত কালিগঞ্জ</div>
+                <p class="text-sm text-slate-600 mt-1">সাহিত্য, সংস্কৃতি, ক্রীড়া ও কল্যাণ উদ্যোগ</p>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About & Aims -->
     <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">আমাদের পরিচয়</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-6">কেন আমাদের এই পথচলা?</h2>
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-7">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-800">আমাদের পরিচিতি ও লক্ষ্য</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#07192f] mt-2 mb-6">কেন আমাদের এই পথচলা?</h2>
                 <p class="text-slate-600 text-lg leading-relaxed mb-5">
-                    কালিগঞ্জের প্রাণপ্রবাহ কাঁকশিয়ালী নদীর নামানুসারে গড়ে ওঠা এই সংগঠনটি ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার শিক্ষার্থীদের পারস্পরিক সেতুবন্ধন হিসেবে কাজ করে।
+                    কালিগঞ্জের বুকচিরে বয়ে যাওয়া স্মৃতিবিজড়িত কাঁকশিয়ালী নদীর নামে গড়ে ওঠা এই সংগঠনটি ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের পারস্পরিক সেতুবন্ধন। আমরা মনে-প্রাণে বিশ্বাস করি, যত দিন এই বিশ্ববিদ্যালয় ও কালিগঞ্জ উপজেলার অস্তিত্ব থাকবে, ততদিন কাঁকশিয়ালী সগৌরবে টিকে থাকবে।
                 </p>
                 <p class="text-slate-600 text-lg leading-relaxed mb-8">
-                    নবীন শিক্ষার্থীদের ক্যাম্পাস জীবনে মানিয়ে নেওয়া থেকে শুরু করে উচ্চশিক্ষা, ক্যারিয়ার আড্ডা, বার্ষিক বনভোজন এবং এলাকার শিক্ষার্থীদের বিশ্ববিদ্যালয় ভর্তিতে উৎসাহিত করতে আমরা নিয়মিত কাজ করে যাচ্ছি।
+                    গঠনতন্ত্রের প্রাধান্য ও মর্যাদা রক্ষা করা প্রতিটি সদস্যের পবিত্র দায়িত্ব। ঢাকা বিশ্ববিদ্যালয় এলাকায় সংগঠনের কার্যালয় অবস্থিত এবং নিয়মিত যোগাযোগের জন্য সক্রিয় মাধ্যম রয়েছে।
                 </p>
+
                 <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="flex items-start space-x-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
-                        <span class="text-slate-700 font-medium">নবীনবরণ ও ভর্তি সহায়তা ডেস্ক</span>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-md bg-teal-900 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">০১</span>
+                        <span class="text-slate-700 font-medium text-sm sm:text-base">কালিগঞ্জের ছাত্র-ছাত্রীদের মধ্যে পারস্পরিক পরিচিতি, সৌহার্দ্য ও ভ্রাতৃত্ব স্থাপন</span>
                     </div>
-                    <div class="flex items-start space-x-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
-                        <span class="text-slate-700 font-medium">ক্যারিয়ার ও স্কিল ডেভেলপমেন্ট আড্ডা</span>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-md bg-teal-900 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">০২</span>
+                        <span class="text-slate-700 font-medium text-sm sm:text-base">ভর্তি প্রক্রিয়া, বিষয় নির্বাচন ও হলে আসন প্রাপ্তিতে সর্বাত্মক সহযোগিতা</span>
                     </div>
-                    <div class="flex items-start space-x-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
-                        <span class="text-slate-700 font-medium">সাংস্কৃতিক ও মৌসুমি উৎসব আয়োজন</span>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-md bg-teal-900 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">০৩</span>
+                        <span class="text-slate-700 font-medium text-sm sm:text-base">কালিগঞ্জের শিক্ষার্থীদের ঢাবি অধ্যয়নে উদ্বুদ্ধকরণ ও শিক্ষকদের সাথে পরিচিতি</span>
                     </div>
-                    <div class="flex items-start space-x-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
-                        <span class="text-slate-700 font-medium">মাসিক সাধারণ সভা ও মতবিনিময়</span>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-md bg-teal-900 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">০৪</span>
+                        <span class="text-slate-700 font-medium text-sm sm:text-base">গরীব ও মেধাবী সহায়তা এবং সাহিত্য, সংস্কৃতি, ক্রীড়া ও বিনোদনে উৎসাহ</span>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-slate-900 text-white p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden">
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-bold mb-4 text-emerald-400">আমাদের মূল লক্ষ্য</h3>
-                    <ul class="space-y-4 text-slate-300">
-                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                            <strong class="text-white block mb-1">১. সুদৃঢ় ভ্রাতৃত্ববোধ</strong>
-                            ক্যাম্পাসের প্রতিটি হল ও অনুষদে কালিগঞ্জের শিক্ষার্থীদের মধ্যে নিবিড় যোগাযোগ বজায় রাখা।
-                        </li>
-                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                            <strong class="text-white block mb-1">২. একাডেমিক ও পেশাগত উন্নয়ন</strong>
-                            সিনিয়র ও অ্যালামনাইদের অভিজ্ঞতা বিনিময়ের মাধ্যমে জুনিয়রদের সঠিক ক্যারিয়ার পথ দেখানো।
-                        </li>
-                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                            <strong class="text-white block mb-1">৩. নিজ উপজেলার প্রতি দায়বদ্ধতা</strong>
-                            কালিগঞ্জের কলেজ শিক্ষার্থীদের উচ্চশিক্ষার স্বপ্ন পূরণে দিকনির্দেশনা প্রদান।
-                        </li>
+            <div class="lg:col-span-5 bg-[#0b2942] text-white p-8 rounded-2xl shadow-lg border border-slate-800">
+                <div class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2">সাংগঠনিক অভিভাবকত্ব</div>
+                <h3 class="text-2xl font-bold mb-5">পৃষ্ঠপোষক ও উপদেষ্টা পরিষদ</h3>
+                <div class="space-y-4 text-slate-200 text-sm leading-relaxed">
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <div class="font-bold text-white mb-1">পৃষ্ঠপোষক (অনুচ্ছেদ-৮)</div>
+                        ঢাকায় অবস্থানরত কালিগঞ্জ উপজেলার সকল গণ্যমান্য ব্যক্তিবর্গ সংগঠনের পৃষ্ঠপোষক।
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <div class="font-bold text-white mb-1">উপদেষ্টা পরিষদ (অনুচ্ছেদ-৯)</div>
+                        কালিগঞ্জ উপজেলার দুই সংসদীয় আসনের দুইজন সংসদ সদস্য পদাধিকার বলে উপদেষ্টা হিসেবে মনোনীত হন; এছাড়া বিদায়ী সভাপতি ও সাধারণ সম্পাদক উপদেষ্টা হিসেবে যুক্ত থাকেন।
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <div class="font-bold text-white mb-1">অর্থ ও স্বচ্ছতা (অনুচ্ছেদ ১৯–২১)</div>
+                        সদস্য ফরম ৫০ টাকা, সাধারণ সদস্যের মাসিক ফি ২০ টাকা ও কার্যনির্বাহী সদস্যের মাসিক ফি ২৫ টাকা। রশিদ ও কমিটির সিদ্ধান্ত ছাড়া চাঁদা গ্রহণ নিষিদ্ধ এবং যৌথ স্বাক্ষরে ব্যাংক হিসাব পরিচালিত হয়।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Constitution Section (Including Articles 14 & 15) -->
+    <section id="constitution" class="py-24 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-800">গঠনতন্ত্রের মূল ধারা</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#07192f] mt-2">বিধিবিধান ও সাংগঠনিক শৃঙ্খলা</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    কমিটির সভা, সাধারণ সভা, সদস্যপদ, তহবিল ও সংবিধান পরিবর্তনের প্রধান বিধানসমূহ।
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Article 14 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-[#0b2942]">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ-১৪</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">কার্যনির্বাহী কমিটির সভা ও কার্যক্রম</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-4">
+                        <li>সকল কার্যক্রম কার্যনির্বাহী কমিটি পরিচালনা করবে; জটিল বিষয়ে সিদ্ধান্তের আগে সাধারণ সভায় আলোচনা করতে হবে।</li>
+                        <li>কমিটির সদস্যগণ নিজ নিজ কাজের জন্য সাধারণ সভার নিকট দায়ী থাকবেন।</li>
+                        <li>বছরে কমপক্ষে ৫টি সভা আহ্বান করতে হবে; জরুরি নোটিশে যেকোনো সময় সভা ডাকা যাবে।</li>
+                        <li>সভার নোটিশ অন্তত ৭ দিন আগে জারি করতে হবে (জরুরি অবস্থায় ১ দিনে)। প্রয়োজনে বিশেষ দায়িত্ব দেওয়া যাবে।</li>
+                        <li>টানা ৩টি সভায় অনুপস্থিত থাকলে কমিটির সদস্যপদ স্থগিত (অনুমতি বা সন্তোষজনক কারণ থাকলে বিবেচনাযোগ্য)।</li>
+                        <li>সদস্যপদ বাতিল বা শূন্য হলে পূরণের জন্য সাধারণ সভায় প্রেরণ এবং সাধারণ সভা ও বিশেষ সাধারণ সভার তারিখ/সময়/স্থান/আলোচ্য বিষয় নির্ধারণ।</li>
+                        <li>এক-তৃতীয়াংশ সদস্যের উপস্থিতিতে কোরাম হবে; ৩০ মিনিটে কোরাম না হলে সভা মূলতবি করে পরবর্তী সময় ও তারিখ নির্ধারণ হবে।</li>
                     </ul>
+                </div>
+
+                <!-- Article 15 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-teal-700">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ-১৫</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">সাধারণ সভা</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-4">
+                        <li>সাধারণ সভার নোটিশ সভার তারিখ হতে কমপক্ষে ০৭ (সাত) দিন পূর্বে জারি করতে হবে।</li>
+                        <li>বার্ষিক সাধারণ সভায় AGM রিপোর্ট ও আয়-ব্যয়ের হিসাব অনুমোদন করা হবে।</li>
+                        <li>সভাপতির অনুমোদন সাপেক্ষে যেকোনো বিষয় আলোচনার জন্য সাধারণ সভায় উপস্থাপন করা যাবে এবং আলোচনার পর উপস্থিত সদস্যদের সংখ্যাগরিষ্ঠের মতামত অনুযায়ী চূড়ান্ত সিদ্ধান্ত গৃহীত হবে।</li>
+                    </ul>
+                </div>
+
+                <!-- Articles 10-13 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-[#0b2942]">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ ১০–১৩</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">কমিটি গঠন, নির্বাচন ও যোগ্যতা</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ১৫ সদস্যের কার্যনির্বাহী কমিটি গঠিত হয় (১লা বৈশাখ / ১৪ জুন ভিত্তিক বর্ষ গণনা এবং বার্ষিক কাউন্সিল)। সরাসরি ভোটে সভাপতি ও সাধারণ সম্পাদক নির্বাচিত হন; বিশ্ববিদ্যালয় বন্ধকালীন নির্বাচন অনুষ্ঠিত হয় না। সভাপতি ও সহ-সভাপতি পদের জন্য কমপক্ষে তৃতীয় বর্ষ এবং সাধারণ সম্পাদক পদের জন্য কমপক্ষে দ্বিতীয় বর্ষের শিক্ষার্থী হতে হয়। সভাপতি ও সাধারণ সম্পাদকের স্বাক্ষর ছাড়া প্রস্তাব অনুমোদিত হয় না।
+                    </p>
+                </div>
+
+                <!-- Articles 16-18 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-teal-700">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ ১৬–১৮</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">অনাস্থা, শৃঙ্খলা ও পুনঃসদস্যপদ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        অনাস্থা প্রস্তাবের ক্ষেত্রে দুই-তৃতীয়াংশ স্বাক্ষরযুক্ত নোটিশ ও নির্ধারিত সময়ের মধ্যে সভা/আহ্বায়ক কমিটির বিধান রয়েছে। নীতিমালা বা স্বার্থবিরোধী কাজ কিংবা রাজনৈতিক প্রভাব খাটানোর চেষ্টায় উপদেষ্টা পরিষদের পরামর্শক্রমে সদস্যপদ স্থগিত বা বাতিল করা যায়। ভুল স্বীকার, ঋণ পরিশোধ ও কার্যনির্বাহী কমিটির দুই-তৃতীয়াংশ অনুমোদনে পুনরায় সদস্যপদ লাভ করা যায়।
+                    </p>
+                </div>
+
+                <!-- Articles 19-23 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-[#0b2942]">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ ১৯–২৩</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">তহবিল, ব্যয় ও অনুষ্ঠানাদি</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        সদস্য ফরম ৫০ টাকা, সাধারণ সদস্যের মাসিক ফি ২০ টাকা ও কার্যনির্বাহী কমিটির সদস্যদের মাসিক ফি ২৫ টাকা। রশিদ ও কমিটির সিদ্ধান্ত ছাড়া চাঁদা গ্রহণ নিষিদ্ধ; ব্যাংক হিসাব পরিচালনায় যৌথ স্বাক্ষর এবং অনুমোদন ছাড়া একটি ভাউচারে ৩০০ টাকার বেশি খরচ করা যায় না। বনভোজন, নবীনবরণ, ইফতার পার্টি ও খেলাধুলার মূল লক্ষ্য সৌহার্দ্য ও ভ্রাতৃত্ববোধ সৃষ্টি; সংখ্যাগরিষ্ঠের রায় চূড়ান্ত।
+                    </p>
+                </div>
+
+                <!-- Articles 24-25 -->
+                <div class="academic-card p-6 rounded-xl border-t-4 border-t-teal-700">
+                    <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">অনুচ্ছেদ ২৪–২৫</div>
+                    <h3 class="text-xl font-bold text-[#07192f] mb-3">সংবিধান পরিবর্তন ও বিলুপ্তি</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        গঠনতন্ত্রের যেকোনো পরিবর্তন, পরিবর্ধন বা পরিমার্জন বার্ষিক সাধারণ সভায় দুই-তৃতীয়াংশ সদস্যের সম্মতিক্রমে গৃহীত হয়। কোনো কারণে সংগঠনের বিলুপ্তি ঘটলে যাবতীয় সম্পত্তি কালিগঞ্জ উপজেলার গরীব ও মেধাবী ছাত্র-ছাত্রীদের কল্যাণে ব্যয় হবে।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Running Committee (2026-2027) -->
+    <section id="committee" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-800">অনুমোদিত: ১৪ মে, ২০২৬ • সেশন ২০২৬–২০২৭</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#07192f] mt-2">কার্যনির্বাহী কমিটি (২০২৬–২০২৭)</h2>
+                <p class="text-slate-600 mt-2">কাঁকশিয়ালী গঠনতন্ত্র, অনুচ্ছেদ-২৩ অনুযায়ী আগামী এক বছরের জন্য অনুমোদিত কমিটি</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap gap-2" id="committee-filters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition">সব পদ</button>
+                <button data-filter="leadership" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition">সভাপতি ও সাধারণ সম্পাদক</button>
+                <button data-filter="secretaries" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition">যুগ্ম, সাংগঠনিক, অর্থ ও দপ্তর</button>
+                <button data-filter="wings" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition">বিষয়ভিত্তিক সম্পাদক</button>
+                <button data-filter="members" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition">কার্যকরি সদস্য</button>
+            </div>
+        </div>
+
+        <!-- Top Leadership Spotlight -->
+        <div data-group="leadership" class="committee-group grid md:grid-cols-2 gap-6 mb-8">
+            <div class="academic-card p-7 rounded-2xl border-l-4 border-l-[#0b2942] flex items-center gap-5">
+                <div class="w-16 h-16 rounded-xl bg-[#0b2942] text-emerald-300 flex items-center justify-center text-2xl font-bold shrink-0">
+                    তা
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-800">সভাপতি</span>
+                    <h3 class="text-2xl font-bold text-[#07192f] mt-0.5">মোছা. তানিয়া আক্তার</h3>
+                    <p class="text-sm text-slate-500 mt-1">কাঁকশিয়ালী কার্যনির্বাহী কমিটি (২০২৬–২০২৭)</p>
+                </div>
+            </div>
+
+            <div class="academic-card p-7 rounded-2xl border-l-4 border-l-teal-700 flex items-center gap-5">
+                <div class="w-16 h-16 rounded-xl bg-teal-900 text-emerald-300 flex items-center justify-center text-2xl font-bold shrink-0">
+                    ফ
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-800">সাধারণ সম্পাদক</span>
+                    <h3 class="text-2xl font-bold text-[#07192f] mt-0.5">মো. ফয়সাল আহমেদ</h3>
+                    <p class="text-sm text-slate-500 mt-1">ডিপার্টমেন্ট অফ একাউটিং (২০২২–২০২৩)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core & Wing Secretaries Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Vice Presidents -->
+            <div data-group="leadership" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">সহ-সভাপতি</div>
+                <ul class="space-y-1.5 text-slate-800 font-semibold">
+                    <li>• নাইম ইসলাম</li>
+                    <li>• মেহেদী হাসান</li>
+                    <li>• ইয়াসিন হোসেন</li>
+                </ul>
+            </div>
+
+            <!-- Joint General Secretaries -->
+            <div data-group="secretaries" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">যুগ্ম সাধারণ সম্পাদক</div>
+                <ul class="space-y-1.5 text-slate-800 font-semibold">
+                    <li>• খাদিজা পারভীন (খুশি)</li>
+                    <li>• পল্লবী ব্যানার্জী</li>
+                    <li>• রাহুল সরকার</li>
+                    <li>• সামিহা হক</li>
+                </ul>
+            </div>
+
+            <!-- Organizing Secretaries -->
+            <div data-group="secretaries" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">সাংগঠনিক সম্পাদক</div>
+                <ul class="space-y-1.5 text-slate-800 font-semibold">
+                    <li>• আশরাফুল ইসলাম</li>
+                    <li>• সুদিপা ঘোষ</li>
+                </ul>
+            </div>
+
+            <!-- Finance -->
+            <div data-group="secretaries" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">অর্থ ও উপ-অর্থ সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">অর্থ সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• ফাতিমা বিনতে মোস্তফা</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-অর্থ সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• রাকেশ মল্লিক</p>
+            </div>
+
+            <!-- Office -->
+            <div data-group="secretaries" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">দপ্তর ও উপ-দপ্তর সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">দপ্তর সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• তাসনিম রহমান নিশাত</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-দপ্তর সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• মো. রোকনুজ্জামান</p>
+            </div>
+
+            <!-- Publicity & Publication -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">প্রচার ও প্রকাশনা সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">প্রচার ও প্রকাশনা সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• ফরহাদ হোসেন</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-প্রচার ও প্রকাশনা সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• সুজন প্রামান্য</p>
+            </div>
+
+            <!-- Education & Study Circle -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• আল-আমিন</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• আহসানুল রাফেদ</p>
+            </div>
+
+            <!-- ICT -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• সাইমুন আলম</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• মোহিমা</p>
+            </div>
+
+            <!-- Student Welfare -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">ছাত্র কল্যাণ বিষয়ক সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">ছাত্র কল্যাণ বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• মো. মুতাসিম বিল্লাহ</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-ছাত্র কল্যাণ বিষয়ক সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• আনোয়ার</p>
+            </div>
+
+            <!-- Literature -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">সাহিত্য সম্পাদক</div>
+                <p class="text-xs text-slate-500 mb-1">সাহিত্য সম্পাদক</p>
+                <p class="text-slate-800 font-semibold mb-2">• আসিফ সরদার</p>
+                <p class="text-xs text-slate-500 mb-1">উপ-সাহিত্য সম্পাদক</p>
+                <p class="text-slate-800 font-semibold">• মোছা. রুবিনা পারভীন</p>
+            </div>
+
+            <!-- Culture, Sports, Hospitality & Relief -->
+            <div data-group="wings" class="committee-group academic-card p-6 rounded-xl">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">সংস্কৃতি, ক্রীড়া, আপ্যায়ন ও ত্রাণ</div>
+                <div class="space-y-1.5 text-sm text-slate-800">
+                    <div><span class="text-slate-500">সংস্কৃতি বিষয়ক সম্পাদক:</span> <strong class="font-semibold">৭দ্র ঘোষ</strong></div>
+                    <div><span class="text-slate-500">ক্রীড়া বিষয়ক সম্পাদক:</span> <strong class="font-semibold">আল-আমিন</strong></div>
+                    <div><span class="text-slate-500">আপ্যায়ন বিষয়ক সম্পাদক:</span> <strong class="font-semibold">সামি মাহির</strong></div>
+                    <div><span class="text-slate-500">ত্রাণ ও দুর্যোগ বিষয়ক সম্পাদক:</span> <strong class="font-semibold">মাহফুজুর রহমান</strong></div>
+                </div>
+            </div>
+
+            <!-- Executive Members -->
+            <div data-group="members" class="committee-group academic-card p-6 rounded-xl lg:col-span-2">
+                <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-3">কার্যকরি সদস্য</div>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-1.5 text-sm text-slate-800 font-semibold">
+                    <div>• সুমাইয়া আফরিন</div>
+                    <div>• শাফিনুর রহমান</div>
+                    <div>• মো. আনোয়ারুস শাহাদাত</div>
+                    <div>• মারিয়া মুস্তাকিম মেধা</div>
+                    <div>• জয় কুণ্ডু</div>
+                    <div>• মৃন্ময় ঘোষ</div>
+                    <div>• শুভ্রজিৎ অধিকারী</div>
+                    <div>• তৌফিক আহমেদ দ্বীপ</div>
+                    <div>• ইমরান হাসান</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Events Section -->
-    <section id="events" class="py-24 bg-slate-100/80 border-y border-slate-200/70">
+    <section id="events" class="py-24 bg-slate-100 border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">আমাদের আয়োজন</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">উল্লেখযোগ্য ইভেন্ট ও কার্যক্রম</h2>
-                <p class="text-slate-600 mt-3">২০২৬–২০২৭ সেশনে সংগঠনের উল্লেখযোগ্য আয়োজনসমূহ</p>
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-800">কার্যক্রম ও মিলনমেলা</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#07192f] mt-2">উল্লেখযোগ্য ইভেন্টসমূহ</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Event 1 -->
-                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
-                    <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-4">
-                        সেপ্টেম্বর ২০২৬
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা ২০২৬</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        নবীন শিক্ষার্থীদের বরণ করে নেওয়া এবং অগ্রজদের অভিজ্ঞতা বিনিময়ের মাধ্যমে ক্যারিয়ার দিকনির্দেশনামূলক প্রাণবন্ত আয়োজন।
-                    </p>
-                    <div class="text-sm font-medium text-emerald-700">স্থান: ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস</div>
+            <div class="grid md:grid-cols-3 gap-7">
+                <div class="academic-card p-7 rounded-xl">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-900/10 text-teal-900">সেপ্টেম্বর ২০২৬</span>
+                    <h3 class="text-xl font-bold text-[#07192f] mt-4 mb-2">নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা ২০২৬</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">নবীন শিক্ষার্থীদের বরণ এবং সিনিয়র ও অগ্রজদের দিকনির্দেশনায় ক্যারিয়ার ও একাডেমিক মতবিনিময় আয়োজন।</p>
+                    <div class="text-xs font-semibold text-teal-800">ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস</div>
                 </div>
 
-                <!-- Event 2 -->
-                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
-                    <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-4">
-                        মে ২০২৬
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">বার্ষিক বনভোজন ২০২৬</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        সাতক্ষীরার মোজাফফর গার্ডেন এন্ড রিসোর্টে দিনব্যাপী আনন্দভ্রমণ, ক্রীড়া প্রতিযোগিতা, র‍্যাফেল ড্র এবং মিলনমেলা।
-                    </p>
-                    <div class="text-sm font-medium text-emerald-700">স্থান: মোজাফফর গার্ডেন এন্ড রিসোর্ট, সাতক্ষীরা</div>
+                <div class="academic-card p-7 rounded-xl">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-900/10 text-teal-900">মে ২০২৬</span>
+                    <h3 class="text-xl font-bold text-[#07192f] mt-4 mb-2">বার্ষিক বনভোজন ২০২৬</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">সাতক্ষীরার মোজাফফর গার্ডেন এন্ড রিসোর্টে দিনব্যাপী আনন্দভ্রমণ, ক্রীড়া, র‍্যাফেল ড্র ও মিলনমেলা।</p>
+                    <div class="text-xs font-semibold text-teal-800">মোজাফফর গার্ডেন এন্ড রিসোর্ট, সাতক্ষীরা</div>
                 </div>
 
-                <!-- Event 3 -->
-                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
-                    <div class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-semibold mb-4">
-                        মে ২০২৬
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">ফল উৎসব ও কার্যনির্বাহী সভা</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">
-                        ঐতিহাসিক বটতলায় মৌসুমি ফলের আড্ডা ও ২০২৬–২০২৭ কার্যনির্বাহী কমিটির প্রথম আনুষ্ঠানিক মতবিনিময় সভা।
-                    </p>
-                    <div class="text-sm font-medium text-emerald-700">স্থান: ঐতিহাসিক বটতলা, ঢাকা বিশ্ববিদ্যালয়</div>
+                <div class="academic-card p-7 rounded-xl">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-900/10 text-teal-900">মে ২০২৬</span>
+                    <h3 class="text-xl font-bold text-[#07192f] mt-4 mb-2">ফল উৎসব ও কার্যনির্বাহী সভা</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">ঐতিহাসিক বটতলায় মৌসুমি ফলের আয়োজন ও ২০২৬–২০২৭ সেশনের কার্যক্রমের সূচনা সভা।</p>
+                    <div class="text-xs font-semibold text-teal-800">ঐতিহাসিক বটতলা, ঢাকা বিশ্ববিদ্যালয়</div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Executive Committee Section -->
-    <section id="committee" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">নেতৃত্ব</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">কার্যনির্বাহী কমিটি (২০২৬–২০২৭)</h2>
-            <p class="text-slate-600 mt-3">সংগঠনের কার্যক্রম পরিচালনায় দায়িত্বপ্রাপ্ত সদস্যবৃন্দ</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- President -->
-            <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center card-hover">
-                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold mx-auto mb-5">
-                    তা
-                </div>
-                <h3 class="text-xl font-bold text-slate-900">তানিয়া আক্তার</h3>
-                <p class="text-emerald-700 font-semibold mt-1">সভাপতি</p>
-                <p class="text-sm text-slate-500 mt-2">কাঁকশিয়ালী (২০২৬–২০২৭)</p>
-            </div>
-
-            <!-- General Secretary -->
-            <div class="bg-white rounded-2xl p-8 border-2 border-emerald-600/30 text-center card-hover shadow-sm">
-                <div class="w-20 h-20 rounded-full bg-emerald-700 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-5">
-                    ফ
-                </div>
-                <h3 class="text-xl font-bold text-slate-900">ফয়সাল আহমেদ</h3>
-                <p class="text-emerald-700 font-semibold mt-1">সাধারণ সম্পাদক</p>
-                <p class="text-sm text-slate-500 mt-2">ডিপার্টমেন্ট অফ একাউটিং (২০২২–২০২৩)</p>
-            </div>
-
-            <!-- Publication Secretary -->
-            <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center card-hover">
-                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold mx-auto mb-5">
-                    কা
-                </div>
-                <h3 class="text-xl font-bold text-slate-900">কাউসার</h3>
-                <p class="text-emerald-700 font-semibold mt-1">প্রকাশনা সম্পাদক</p>
-                <p class="text-sm text-slate-500 mt-2">কাঁকশিয়ালী (২০২৬–২০২৭)</p>
             </div>
         </div>
     </section>
 
     <!-- Notices Section -->
-    <section id="notices" class="py-20 bg-slate-900 text-white">
+    <section id="notices" class="py-20 bg-[#07192f] text-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">সর্বশেষ আপডেট</span>
-                    <h2 class="text-3xl font-bold mt-1">নোটিশ বোর্ড</h2>
-                </div>
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">সর্বশেষ আপডেট</span>
+                <h2 class="text-3xl font-bold mt-1">নোটিশ বোর্ড</h2>
             </div>
 
             <div class="space-y-4">
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">নভেম্বর ২০২৬</span>
-                        <h3 class="text-lg font-bold mt-2">তৃতীয় মাসিক সাধারণ সভা সম্পন্ন</h3>
-                        <p class="text-slate-400 text-sm mt-1">ঐতিহাসিক বটতলায় ২০২৬–২০২৭ সেশনের তৃতীয় মাসিক সাধারণ সভা ও আগামী কর্মপরিকল্পনা নিয়ে আলোচনা অনুষ্ঠিত হয়েছে।</p>
-                    </div>
+                <div class="p-6 rounded-xl bg-white/5 border border-white/10">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-400/15 text-emerald-300">নভেম্বর ২০২৬</span>
+                    <h3 class="text-lg font-bold mt-2.5">তৃতীয় মাসিক সাধারণ সভা সম্পন্ন</h3>
+                    <p class="text-slate-300 text-sm mt-1">ঐতিহাসিক বটতলায় ২০২৬–২০২৭ সেশনের তৃতীয় মাসিক সাধারণ সভা ও সাংগঠনিক কর্মপরিকল্পনা নিয়ে আলোচনা অনুষ্ঠিত হয়েছে।</p>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/20 text-amber-300">মতামত আহ্বান</span>
-                        <h3 class="text-lg font-bold mt-2">কলেজ ক্যাম্পেইন আয়োজন সংক্রান্ত মতামত</h3>
-                        <p class="text-slate-400 text-sm mt-1">কালিগঞ্জের কলেজ শিক্ষার্থীদের উচ্চশিক্ষা বিষয়ক সচেতনতামূলক ক্যাম্পেইন আয়োজনের বিষয়ে সকল সদস্যের মতামত আহ্বান করা হচ্ছে।</p>
-                    </div>
+                <div class="p-6 rounded-xl bg-white/5 border border-white/10">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-400/15 text-amber-300">মতামত আহ্বান</span>
+                    <h3 class="text-lg font-bold mt-2.5">কলেজ ক্যাম্পেইন আয়োজন সংক্রান্ত মতামত</h3>
+                    <p class="text-slate-300 text-sm mt-1">কালিগঞ্জের কলেজ শিক্ষার্থীদের উচ্চশিক্ষা বিষয়ক সচেতনতামূলক ক্যাম্পেইন আয়োজনের বিষয়ে সদস্যদের মতামত গ্রহণ প্রক্রিয়া চলমান রয়েছে।</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Join / Contact CTA -->
-    <section id="join" class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-emerald-800 rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl">
+    <!-- Membership Registration CTA -->
+    <section class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-[#0b2942] text-white p-8 sm:p-14 text-center shadow-xl border border-slate-800">
             <h2 class="text-3xl sm:text-4xl font-bold mb-4">কাঁকশিয়ালী পরিবারের সাথে যুক্ত হোন</h2>
-            <p class="text-emerald-100 text-lg max-w-2xl mx-auto mb-8">
-                আপনি যদি কালিগঞ্জ উপজেলার বাসিন্দা এবং ঢাকা বিশ্ববিদ্যালয়ের বর্তমান বা প্রাক্তন শিক্ষার্থী হয়ে থাকেন, তবে নিচের ফর্মের মাধ্যমে আমাদের ডাটাবেজে যুক্ত হোন।
+            <p class="text-slate-200 text-lg max-w-2xl mx-auto mb-8">
+                সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার বাসিন্দা এবং ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত ছাত্র-ছাত্রী হিসেবে গঠনতন্ত্রের লক্ষ্য ও আদর্শের সাথে একাত্ম হয়ে সদস্য সংগ্রহ ফর্ম পূরণ করুন।
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <!-- নিচের href="#" এর জায়গায় আপনার Google Form লিংক বসিয়ে দিন -->
-                <a href="#" target="_blank" class="px-8 py-4 rounded-xl bg-white text-emerald-900 font-bold text-base hover:bg-emerald-50 transition shadow-md">
-                    সদস্য নিবন্ধন ফর্ম পূরণ করুন
+                <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#07192f] font-bold text-base transition shadow-md">
+                    সদস্য সংগ্রহ ফর্ম পূরণ করুন
                 </a>
-                <a href="mailto:kakshiyali.du@example.com" class="px-8 py-4 rounded-xl bg-emerald-950/50 border border-emerald-400/30 text-white font-semibold text-base hover:bg-emerald-950 transition">
-                    যোগাযোগ করুন
+                <a href="#constitution" class="px-8 py-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition">
+                    গঠনতন্ত্র পর্যালোচনা করুন
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <footer class="bg-[#051120] text-slate-400 py-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">
-                <p class="text-white font-bold text-lg">কাঁকশিয়ালী</p>
-                <p class="text-sm">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</p>
+                <p class="text-white font-bold text-lg">কাঁকশিয়ালী (KakShiyali)</p>
+                <p class="text-sm">ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের সংগঠন • স্থাপিত ১৪২৩ বঙ্গাব্দ / ২০১৬ খ্রিস্টাব্দ</p>
             </div>
             <div class="text-sm text-center sm:text-right">
                 <p>© ২০২৬ কাঁকশিয়ালী। সর্বস্বত্ব সংরক্ষিত।</p>
@@ -336,11 +545,31 @@
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // Mobile Menu
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
+        });
+
+        // Committee Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const committeeGroups = document.querySelectorAll('.committee-group');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                committeeGroups.forEach(group => {
+                    if (filter === 'all' || group.getAttribute('data-group') === filter) {
+                        group.classList.remove('hidden');
+                    } else {
+                        group.classList.add('hidden');
+                    }
+                });
+            });
         });
     </script>
 </body>
