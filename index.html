@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>কাঁকশিয়ালী | ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</title>
+    <title>কাঁকশিয়ালী | ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,8 @@
             background-color: #f6f8fa;
             color: #0f172a;
         }
-        .uni-hero {
-            background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16), transparent 45%),
-                        linear-gradient(135deg, #07192f 0%, #0b2942 52%, #06392f 100%);
-        }
         .glass-header {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(15, 23, 42, 0.08);
         }
@@ -38,35 +34,83 @@
             color: #ffffff;
             border-color: #0b2942;
         }
+
+        /* Moving Top Strip */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-track {
+            display: inline-flex;
+            gap: 4rem;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Hero Background Slideshow */
+        .hero-bg-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out, transform 8s ease-out;
+            transform: scale(1.04);
+        }
+        .hero-bg-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-teal-700 selection:text-white">
 
-    <!-- Top Academic Strip -->
-    <div class="bg-[#07192f] text-slate-300 text-xs py-2 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
-            <span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span>
-            <span class="text-emerald-300 font-medium">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span>
+    <!-- Moving Top Ticker (Established & Slogan) -->
+    <div class="bg-[#07192f] text-slate-200 text-xs sm:text-[13px] py-2.5 border-b border-white/10 marquee-wrapper">
+        <div class="marquee-track font-medium">
+            <div class="inline-flex items-center gap-6">
+                <span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span>
+                <span class="text-emerald-400">•</span>
+                <span class="text-emerald-300 font-semibold">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span>
+                <span class="text-emerald-400">•</span>
+                <span>কাঁকশিয়ালী — স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span>
+            </div>
+            <div class="inline-flex items-center gap-6" aria-hidden="true">
+                <span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span>
+                <span class="text-emerald-400">•</span>
+                <span class="text-emerald-300 font-semibold">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span>
+                <span class="text-emerald-400">•</span>
+                <span>কাঁকশিয়ালী — স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span>
+            </div>
         </div>
     </div>
 
     <!-- Sticky Navigation -->
     <header class="sticky top-0 z-50 glass-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Brand -->
-                <a href="#" class="flex items-center space-x-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-[#0b2942] text-emerald-300 border border-emerald-400/30 flex items-center justify-center font-bold text-2xl shadow-sm">
-                        কাঁ
+            <div class="flex justify-between items-center min-h-[5.25rem] py-2 gap-4">
+                <!-- Top-Left Logo & Full Subtitle Below -->
+                <a href="#" class="flex items-center gap-3.5 max-w-xl">
+                    <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden shrink-0 p-1">
+                        <img src="assets/logo.png" alt="কাঁকশিয়ালী লোগো" class="w-full h-full object-contain">
                     </div>
-                    <div>
-                        <span class="block text-xl font-bold text-[#07192f] tracking-tight leading-none">কাঁকশিয়ালী</span>
-                        <span class="block text-xs font-medium text-teal-800 mt-1">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলা</span>
+                    <div class="min-w-0">
+                        <span class="block text-xl sm:text-2xl font-bold text-[#07192f] tracking-tight leading-tight">কাঁকশিয়ালী</span>
+                        <span class="block text-xs sm:text-[13px] font-medium text-teal-900 leading-snug mt-0.5">
+                            ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন
+                        </span>
                     </div>
                 </a>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden xl:flex items-center space-x-7 text-[15px] font-semibold text-slate-700">
+                <nav class="hidden xl:flex items-center space-x-6 text-[15px] font-semibold text-slate-700 shrink-0">
                     <a href="#about" class="hover:text-teal-800 transition">পরিচিতি</a>
                     <a href="#constitution" class="hover:text-teal-800 transition">গঠনতন্ত্র</a>
                     <a href="#committee" class="hover:text-teal-800 transition">রানিং কমিটি</a>
@@ -78,7 +122,7 @@
                 </nav>
 
                 <!-- Mobile Button -->
-                <button id="menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="মেনু খুলুন">
+                <button id="menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none shrink-0" aria-label="মেনু খুলুন">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -99,38 +143,59 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="uni-hero text-white pt-20 pb-28 relative overflow-hidden">
+    <!-- Hero Section with Curzon Hall & Kakshiyali River Background -->
+    <section class="relative text-white pt-24 pb-32 overflow-hidden bg-[#07192f]">
+        <!-- Background Slides -->
+        <div class="hero-bg-slide active" style="background-image: url('assets/curzon-hall.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/kakshiyali-river.jpg');"></div>
+
+        <!-- Dark Professional Gradient Overlay for High Readability -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#061426]/90 via-[#082038]/80 to-[#052923]/75 z-[1]"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-emerald-200 text-xs sm:text-sm font-medium mb-6">
-                    <span>স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span>
-                    <span>•</span>
-                    <span>সেশন ২০২৬–২০২৭</span>
+            <div class="grid lg:grid-cols-12 gap-10 items-end">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 text-emerald-200 text-xs sm:text-sm font-medium mb-6">
+                        <span>স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span>
+                        <span>•</span>
+                        <span>সেশন ২০২৬–২০২৭</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.18] tracking-tight mb-6">
+                        শিকড়ের টানে, প্রাণের বন্ধনে <span class="text-emerald-300">কাঁকশিয়ালী</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-100/95 leading-relaxed mb-9 max-w-2xl">
+                        ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের পারস্পরিক পরিচিতি, সৌহার্দ্য, ভ্রাতৃত্ববোধ, ভর্তি ও আবাসন সহায়তা এবং শিক্ষার আলোয় কালিগঞ্জকে আলোকিত করার সম্মিলিত প্রয়াস।
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#07192f] font-bold text-base transition shadow-lg">
+                            সদস্য সংগ্রহ ফর্ম
+                        </a>
+                        <a href="#committee" class="px-7 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white font-semibold text-base transition">
+                            রানিং কমিটি দেখুন
+                        </a>
+                        <a href="#constitution" class="px-7 py-3.5 rounded-lg border border-white/25 hover:bg-white/10 text-slate-100 font-semibold text-base transition">
+                            গঠনতন্ত্র
+                        </a>
+                    </div>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.18] tracking-tight mb-6">
-                    শিকড়ের টানে, প্রাণের বন্ধনে <span class="text-emerald-300">কাঁকশিয়ালী</span>
-                </h1>
-                <p class="text-lg sm:text-xl text-slate-200/90 leading-relaxed mb-9">
-                    ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের পারস্পরিক পরিচিতি, সৌহার্দ্য, ভ্রাতৃত্ববোধ, ভর্তি ও আবাসন সহায়তা এবং শিক্ষার আলোয় কালিগঞ্জকে আলোকিত করার সম্মিলিত প্রয়াস।
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#07192f] font-bold text-base transition shadow-md">
-                        সদস্য সংগ্রহ ফর্ম
-                    </a>
-                    <a href="#committee" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-base transition">
-                        রানিং কমিটি দেখুন
-                    </a>
-                    <a href="#constitution" class="px-7 py-3.5 rounded-lg border border-white/20 hover:bg-white/10 text-slate-200 font-semibold text-base transition">
-                        গঠনতন্ত্র
-                    </a>
+
+                <!-- Background Switcher Pill -->
+                <div class="lg:col-span-4 flex lg:justify-end">
+                    <div class="inline-flex items-center gap-2 bg-black/45 backdrop-blur-md border border-white/15 rounded-xl p-1.5 text-xs">
+                        <button type="button" data-slide="0" class="hero-slide-btn px-3.5 py-2 rounded-lg bg-emerald-400 text-[#07192f] font-bold transition">
+                            কার্জন হল, ঢাবি
+                        </button>
+                        <button type="button" data-slide="1" class="hero-slide-btn px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-semibold transition">
+                            কাঁকশিয়ালী নদী
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Key Pillars Strip -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             <div class="academic-card p-6 rounded-xl">
                 <div class="text-xs font-bold uppercase tracking-wider text-teal-800">মূলনীতি</div>
@@ -155,11 +220,11 @@
         </div>
     </section>
 
-    <!-- About & Aims -->
+    <!-- About, Heritage Visuals & Aims -->
     <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-12 items-start">
             <div class="lg:col-span-7">
-                <span class="text-xs font-bold uppercase tracking-widest text-teal-800">আমাদের পরিচিতি ও লক্ষ্য</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-800">আমাদের পরিচিতি ও শিকড়</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-[#07192f] mt-2 mb-6">কেন আমাদের এই পথচলা?</h2>
                 <p class="text-slate-600 text-lg leading-relaxed mb-5">
                     কালিগঞ্জের বুকচিরে বয়ে যাওয়া স্মৃতিবিজড়িত কাঁকশিয়ালী নদীর নামে গড়ে ওঠা এই সংগঠনটি ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের পারস্পরিক সেতুবন্ধন। আমরা মনে-প্রাণে বিশ্বাস করি, যত দিন এই বিশ্ববিদ্যালয় ও কালিগঞ্জ উপজেলার অস্তিত্ব থাকবে, ততদিন কাঁকশিয়ালী সগৌরবে টিকে থাকবে।
@@ -167,6 +232,31 @@
                 <p class="text-slate-600 text-lg leading-relaxed mb-8">
                     গঠনতন্ত্রের প্রাধান্য ও মর্যাদা রক্ষা করা প্রতিটি সদস্যের পবিত্র দায়িত্ব। ঢাকা বিশ্ববিদ্যালয় এলাকায় সংগঠনের কার্যালয় অবস্থিত এবং নিয়মিত যোগাযোগের জন্য সক্রিয় মাধ্যম রয়েছে।
                 </p>
+
+                <!-- Curzon Hall & Kakshiyali River Visual Cards -->
+                <div class="grid sm:grid-cols-2 gap-5 mb-8">
+                    <div class="academic-card rounded-xl overflow-hidden">
+                        <div class="h-48 overflow-hidden bg-slate-200">
+                            <img src="assets/curzon-hall.jpg" alt="কার্জন হল, ঢাকা বিশ্ববিদ্যালয়" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <div class="text-xs font-bold text-teal-800 uppercase tracking-wider">জ্ঞানচর্চার অঙ্গন</div>
+                            <h3 class="font-bold text-[#07192f] text-base mt-0.5">কার্জন হল, ঢাকা বিশ্ববিদ্যালয়</h3>
+                            <p class="text-xs text-slate-600 mt-1">উচ্চশিক্ষা ও অগ্রযাত্রার ঐতিহাসিক প্রেরণা</p>
+                        </div>
+                    </div>
+
+                    <div class="academic-card rounded-xl overflow-hidden">
+                        <div class="h-48 overflow-hidden bg-slate-200">
+                            <img src="assets/kakshiyali-river.jpg" alt="কাঁকশিয়ালী নদী, কালিগঞ্জ, সাতক্ষীরা" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <div class="text-xs font-bold text-teal-800 uppercase tracking-wider">আমাদের জন্মভূমি</div>
+                            <h3 class="font-bold text-[#07192f] text-base mt-0.5">কাঁকশিয়ালী নদী, কালিগঞ্জ</h3>
+                            <p class="text-xs text-slate-600 mt-1">শৈশবের স্মৃতি ও সাতক্ষীরার কালিগঞ্জের প্রাণপ্রবাহ</p>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3">
@@ -536,7 +626,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">
                 <p class="text-white font-bold text-lg">কাঁকশিয়ালী (KakShiyali)</p>
-                <p class="text-sm">ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার ছাত্র-ছাত্রীদের সংগঠন • স্থাপিত ১৪২৩ বঙ্গাব্দ / ২০১৬ খ্রিস্টাব্দ</p>
+                <p class="text-sm">ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন • স্থাপিত ১৪২৩ বঙ্গাব্দ / ২০১৬ খ্রিস্টাব্দ</p>
             </div>
             <div class="text-sm text-center sm:text-right">
                 <p>© ২০২৬ কাঁকশিয়ালী। সর্বস্বত্ব সংরক্ষিত।</p>
@@ -571,6 +661,35 @@
                 });
             });
         });
+
+        // Hero Background Slideshow + Manual Switcher
+        const slides = document.querySelectorAll('.hero-bg-slide');
+        const slideBtns = document.querySelectorAll('.hero-slide-btn');
+        let currentSlide = 0;
+
+        function setSlide(index) {
+            currentSlide = index % slides.length;
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            slideBtns.forEach((btn, i) => {
+                if (i === currentSlide) {
+                    btn.className = 'hero-slide-btn px-3.5 py-2 rounded-lg bg-emerald-400 text-[#07192f] font-bold transition';
+                } else {
+                    btn.className = 'hero-slide-btn px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-semibold transition';
+                }
+            });
+        }
+
+        slideBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setSlide(Number(btn.getAttribute('data-slide')));
+            });
+        });
+
+        setInterval(() => {
+            setSlide(currentSlide + 1);
+        }, 6500);
     </script>
 </body>
 </html>
