@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কাঁকশিয়ালী | ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e293b 100%);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-700 flex items-center justify-center text-white font-bold text-2xl shadow-md">
+                        কাঁ
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-900 leading-tight">কাঁকশিয়ালী</span>
+                        <span class="block text-xs font-medium text-emerald-700">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলা</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-base font-medium text-slate-700">
+                    <a href="#about" class="hover:text-emerald-700 transition">আমাদের সম্পর্কে</a>
+                    <a href="#events" class="hover:text-emerald-700 transition">কার্যক্রম ও ইভেন্ট</a>
+                    <a href="#committee" class="hover:text-emerald-700 transition">কার্যনির্বাহী কমিটি</a>
+                    <a href="#notices" class="hover:text-emerald-700 transition">নোটিশ বোর্ড</a>
+                    <a href="#join" class="px-5 py-2.5 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition shadow-sm">
+                        যুক্ত হোন
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">আমাদের সম্পর্কে</a>
+            <a href="#events" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">কার্যক্রম ও ইভেন্ট</a>
+            <a href="#committee" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">কার্যনির্বাহী কমিটি</a>
+            <a href="#notices" class="block py-2 text-slate-700 font-medium hover:text-emerald-700">নোটিশ বোর্ড</a>
+            <a href="#join" class="block text-center py-2.5 rounded-xl bg-emerald-700 text-white font-semibold">সদস্য হিসেবে যুক্ত হোন</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-36 pb-24 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-sm font-medium mb-6">
+                    <span>শিক্ষাবর্ষ ২০২৬–২০২৭</span>
+                    <span>•</span>
+                    <span>ঢাকা বিশ্ববিদ্যালয়</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    শিকড়ের টানে, প্রাণের বন্ধনে <span class="text-emerald-400">কাঁকশিয়ালী</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-10">
+                    সাতক্ষীরা জেলার কালিগঞ্জ উপজেলা থেকে ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত বর্তমান ও প্রাক্তন শিক্ষার্থীদের ঐক্য, ভ্রাতৃত্ববোধ, ক্যারিয়ার উন্নয়ন এবং সামাজিক দায়বদ্ধতার সম্মিলিত প্ল্যাটফর্ম।
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#join" class="px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base transition shadow-lg">
+                        নতুন সদস্য নিবন্ধন
+                    </a>
+                    <a href="#events" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base transition">
+                        সাম্প্রতিক আয়োজন দেখুন
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Circle -->
+        <div class="hidden lg:block absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    </section>
+
+    <!-- Highlights Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
+                <div class="text-3xl font-bold text-emerald-700">ঐক্য</div>
+                <div class="text-sm text-slate-600 mt-1">কালিগঞ্জের শিক্ষার্থীদের মিলনমেলা</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
+                <div class="text-3xl font-bold text-emerald-700">সহযোগিতা</div>
+                <div class="text-sm text-slate-600 mt-1">ভর্তি ও আবাসন দিকনির্দেশনা</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
+                <div class="text-3xl font-bold text-emerald-700">ক্যারিয়ার</div>
+                <div class="text-sm text-slate-600 mt-1">কর্মশালা ও অ্যালামনাই নেটওয়ার্ক</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center">
+                <div class="text-3xl font-bold text-emerald-700">সামাজিকতা</div>
+                <div class="text-sm text-slate-600 mt-1">উপজেলা পর্যায়ে শিক্ষামূলক উদ্যোগ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">আমাদের পরিচয়</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-6">কেন আমাদের এই পথচলা?</h2>
+                <p class="text-slate-600 text-lg leading-relaxed mb-5">
+                    কালিগঞ্জের প্রাণপ্রবাহ কাঁকশিয়ালী নদীর নামানুসারে গড়ে ওঠা এই সংগঠনটি ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত কালিগঞ্জ উপজেলার শিক্ষার্থীদের পারস্পরিক সেতুবন্ধন হিসেবে কাজ করে।
+                </p>
+                <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                    নবীন শিক্ষার্থীদের ক্যাম্পাস জীবনে মানিয়ে নেওয়া থেকে শুরু করে উচ্চশিক্ষা, ক্যারিয়ার আড্ডা, বার্ষিক বনভোজন এবং এলাকার শিক্ষার্থীদের বিশ্ববিদ্যালয় ভর্তিতে উৎসাহিত করতে আমরা নিয়মিত কাজ করে যাচ্ছি।
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">নবীনবরণ ও ভর্তি সহায়তা ডেস্ক</span>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">ক্যারিয়ার ও স্কিল ডেভেলপমেন্ট আড্ডা</span>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">সাংস্কৃতিক ও মৌসুমি উৎসব আয়োজন</span>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mt-0.5">✓</span>
+                        <span class="text-slate-700 font-medium">মাসিক সাধারণ সভা ও মতবিনিময়</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold mb-4 text-emerald-400">আমাদের মূল লক্ষ্য</h3>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <strong class="text-white block mb-1">১. সুদৃঢ় ভ্রাতৃত্ববোধ</strong>
+                            ক্যাম্পাসের প্রতিটি হল ও অনুষদে কালিগঞ্জের শিক্ষার্থীদের মধ্যে নিবিড় যোগাযোগ বজায় রাখা।
+                        </li>
+                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <strong class="text-white block mb-1">২. একাডেমিক ও পেশাগত উন্নয়ন</strong>
+                            সিনিয়র ও অ্যালামনাইদের অভিজ্ঞতা বিনিময়ের মাধ্যমে জুনিয়রদের সঠিক ক্যারিয়ার পথ দেখানো।
+                        </li>
+                        <li class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <strong class="text-white block mb-1">৩. নিজ উপজেলার প্রতি দায়বদ্ধতা</strong>
+                            কালিগঞ্জের কলেজ শিক্ষার্থীদের উচ্চশিক্ষার স্বপ্ন পূরণে দিকনির্দেশনা প্রদান।
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-24 bg-slate-100/80 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">আমাদের আয়োজন</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">উল্লেখযোগ্য ইভেন্ট ও কার্যক্রম</h2>
+                <p class="text-slate-600 mt-3">২০২৬–২০২৭ সেশনে সংগঠনের উল্লেখযোগ্য আয়োজনসমূহ</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Event 1 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-4">
+                        সেপ্টেম্বর ২০২৬
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা ২০২৬</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        নবীন শিক্ষার্থীদের বরণ করে নেওয়া এবং অগ্রজদের অভিজ্ঞতা বিনিময়ের মাধ্যমে ক্যারিয়ার দিকনির্দেশনামূলক প্রাণবন্ত আয়োজন।
+                    </p>
+                    <div class="text-sm font-medium text-emerald-700">স্থান: ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস</div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-4">
+                        মে ২০২৬
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">বার্ষিক বনভোজন ২০২৬</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        সাতক্ষীরার মোজাফফর গার্ডেন এন্ড রিসোর্টে দিনব্যাপী আনন্দভ্রমণ, ক্রীড়া প্রতিযোগিতা, র‍্যাফেল ড্র এবং মিলনমেলা।
+                    </p>
+                    <div class="text-sm font-medium text-emerald-700">স্থান: মোজাফফর গার্ডেন এন্ড রিসোর্ট, সাতক্ষীরা</div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-semibold mb-4">
+                        মে ২০২৬
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">ফল উৎসব ও কার্যনির্বাহী সভা</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        ঐতিহাসিক বটতলায় মৌসুমি ফলের আড্ডা ও ২০২৬–২০২৭ কার্যনির্বাহী কমিটির প্রথম আনুষ্ঠানিক মতবিনিময় সভা।
+                    </p>
+                    <div class="text-sm font-medium text-emerald-700">স্থান: ঐতিহাসিক বটতলা, ঢাকা বিশ্ববিদ্যালয়</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Committee Section -->
+    <section id="committee" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">নেতৃত্ব</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">কার্যনির্বাহী কমিটি (২০২৬–২০২৭)</h2>
+            <p class="text-slate-600 mt-3">সংগঠনের কার্যক্রম পরিচালনায় দায়িত্বপ্রাপ্ত সদস্যবৃন্দ</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- President -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center card-hover">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold mx-auto mb-5">
+                    তা
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">তানিয়া আক্তার</h3>
+                <p class="text-emerald-700 font-semibold mt-1">সভাপতি</p>
+                <p class="text-sm text-slate-500 mt-2">কাঁকশিয়ালী (২০২৬–২০২৭)</p>
+            </div>
+
+            <!-- General Secretary -->
+            <div class="bg-white rounded-2xl p-8 border-2 border-emerald-600/30 text-center card-hover shadow-sm">
+                <div class="w-20 h-20 rounded-full bg-emerald-700 text-white flex items-center justify-center text-2xl font-bold mx-auto mb-5">
+                    ফ
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">ফয়সাল আহমেদ</h3>
+                <p class="text-emerald-700 font-semibold mt-1">সাধারণ সম্পাদক</p>
+                <p class="text-sm text-slate-500 mt-2">ডিপার্টমেন্ট অফ একাউটিং (২০২২–২০২৩)</p>
+            </div>
+
+            <!-- Publication Secretary -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center card-hover">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold mx-auto mb-5">
+                    কা
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">কাউসার</h3>
+                <p class="text-emerald-700 font-semibold mt-1">প্রকাশনা সম্পাদক</p>
+                <p class="text-sm text-slate-500 mt-2">কাঁকশিয়ালী (২০২৬–২০২৭)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notices Section -->
+    <section id="notices" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">সর্বশেষ আপডেট</span>
+                    <h2 class="text-3xl font-bold mt-1">নোটিশ বোর্ড</h2>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">নভেম্বর ২০২৬</span>
+                        <h3 class="text-lg font-bold mt-2">তৃতীয় মাসিক সাধারণ সভা সম্পন্ন</h3>
+                        <p class="text-slate-400 text-sm mt-1">ঐতিহাসিক বটতলায় ২০২৬–২০২৭ সেশনের তৃতীয় মাসিক সাধারণ সভা ও আগামী কর্মপরিকল্পনা নিয়ে আলোচনা অনুষ্ঠিত হয়েছে।</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/20 text-amber-300">মতামত আহ্বান</span>
+                        <h3 class="text-lg font-bold mt-2">কলেজ ক্যাম্পেইন আয়োজন সংক্রান্ত মতামত</h3>
+                        <p class="text-slate-400 text-sm mt-1">কালিগঞ্জের কলেজ শিক্ষার্থীদের উচ্চশিক্ষা বিষয়ক সচেতনতামূলক ক্যাম্পেইন আয়োজনের বিষয়ে সকল সদস্যের মতামত আহ্বান করা হচ্ছে।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join / Contact CTA -->
+    <section id="join" class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-emerald-800 rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">কাঁকশিয়ালী পরিবারের সাথে যুক্ত হোন</h2>
+            <p class="text-emerald-100 text-lg max-w-2xl mx-auto mb-8">
+                আপনি যদি কালিগঞ্জ উপজেলার বাসিন্দা এবং ঢাকা বিশ্ববিদ্যালয়ের বর্তমান বা প্রাক্তন শিক্ষার্থী হয়ে থাকেন, তবে নিচের ফর্মের মাধ্যমে আমাদের ডাটাবেজে যুক্ত হোন।
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <!-- নিচের href="#" এর জায়গায় আপনার Google Form লিংক বসিয়ে দিন -->
+                <a href="#" target="_blank" class="px-8 py-4 rounded-xl bg-white text-emerald-900 font-bold text-base hover:bg-emerald-50 transition shadow-md">
+                    সদস্য নিবন্ধন ফর্ম পূরণ করুন
+                </a>
+                <a href="mailto:kakshiyali.du@example.com" class="px-8 py-4 rounded-xl bg-emerald-950/50 border border-emerald-400/30 text-white font-semibold text-base hover:bg-emerald-950 transition">
+                    যোগাযোগ করুন
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <p class="text-white font-bold text-lg">কাঁকশিয়ালী</p>
+                <p class="text-sm">ঢাকা বিশ্ববিদ্যালয়স্থ কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন</p>
+            </div>
+            <div class="text-sm text-center sm:text-right">
+                <p>© ২০২৬ কাঁকশিয়ালী। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
