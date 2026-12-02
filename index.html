@@ -68,7 +68,27 @@
             opacity: 1;
             transform: scale(1);
         }
-    </style>
+        /* ===== Dark Mode ===== */
+html.dark body { background-color: #0b1220; color: #e2e8f0; }
+html.dark .glass-header { background: rgba(11, 18, 32, 0.92); border-bottom-color: rgba(255,255,255,0.08); }
+html.dark .academic-card { background: #111c2e; border-color: #1e2d45; }
+html.dark .academic-card:hover { border-color: #2dd4bf; box-shadow: 0 16px 30px -12px rgba(0,0,0,0.6); }
+html.dark .bg-white { background-color: #111c2e; }
+html.dark .bg-slate-100 { background-color: #0e1726; }
+html.dark .bg-slate-200 { background-color: #1e293b; }
+html.dark .border-slate-200 { border-color: #1e2d45; }
+html.dark .border-slate-300 { border-color: #334155; }
+html.dark .text-\[\#07192f\]:not(.bg-emerald-400) { color: #f1f5f9; }
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600 { color: #cbd5e1; }
+html.dark .text-slate-500 { color: #94a3b8; }
+html.dark .text-teal-800,
+html.dark .text-teal-900 { color: #5eead4; }
+html.dark .hover\:bg-slate-100:hover { background-color: #1e293b; }
+html.dark .filter-btn { background-color: #111c2e; color: #cbd5e1; border-color: #334155; }
+html.dark .filter-btn.active { background-color: #2dd4bf; color: #07192f; border-color: #2dd4bf; }
+     </style>
 </head>
 <body class="antialiased selection:bg-teal-700 selection:text-white">
 
@@ -120,7 +140,7 @@
                         সদস্য ফর্ম
                     </a>
                 </nav>
-
+<button id="theme-toggle" type="button" aria-label="থিম পরিবর্তন করুন" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 shrink-0 text-xl leading-none">🌙</button>
                 <!-- Mobile Button -->
                 <button id="menu-btn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none shrink-0" aria-label="মেনু খুলুন">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -686,6 +706,20 @@
         setInterval(() => {
             setSlide(currentSlide + 1);
         }, 6500);
+        // Dark / Light Toggle
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+applyTheme(savedTheme === 'dark');
+themeBtn.addEventListener('click', () => {
+    const goDark = !document.documentElement.classList.contains('dark');
+    applyTheme(goDark);
+    try { localStorage.setItem('theme', goDark ? 'dark' : 'light'); } catch (e) {}
+});
     </script>
 </body>
 </html>
