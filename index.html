@@ -1070,14 +1070,14 @@ $('#share-btn').addEventListener('click', async e => {
   } catch (err) {}
 });
 
-/* পরিবারের ছবি: poribar.jpg (বা .jpeg/.png) index.html এর পাশে রাখুন */
+/* পরিবারের ছবি: kakshiyali-family.jpeg (বা .jpeg/.png) index.html এর পাশে রাখুন */
 (function findFamily(names) {
   if (!names.length) return;
   const img = new Image();
   img.onload = () => $('#family-slide').style.backgroundImage = `url('${names[0]}')`;
   img.onerror = () => findFamily(names.slice(1));
   img.src = names[0];
-})(['poribar.jpg','poribar.jpeg','poribar.png','poribar.jpg.jpeg','poribar.png.jpeg']);
+})(['kakshiyali-family.jpg','kakshiyali-family.jpeg','kakshiyali-family.png','kakshiyali-family.jpg.jpeg','kakshiyali-family.png.jpeg']);
 
 /* ---------- hero slider ---------- */
 const slides = $$('.hero-bg-slide'), slideBtns = $$('.hero-slide-btn'), dots = $$('.hero-dot');
