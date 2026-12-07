@@ -210,13 +210,13 @@
 
   /* ---------- হিরো: অপরাজেয় বাংলা (৩য় স্লাইড) ---------- */
   const s = document.createElement('div');
-  s.className = 'hero-bg-slide'; s.style.backgroundImage = "url('aparajeyo.png.png')";
+  s.className = 'hero-bg-slide'; s.style.backgroundImage = "url('kakshiyali-family.jpeg')";
   slides[slides.length - 1].after(s); slides.push(s);
   const d = document.createElement('span'); d.className = 'hero-dot';
   $('#hero-dots').appendChild(d); dots.push(d);
   const b = document.createElement('button');
   b.type = 'button'; b.dataset.slide = 2; b.className = 'hero-slide-btn px-3 py-2 rounded-lg font-semibold transition';
-  b.textContent = 'অপরাজেয় বাংলা';
+  b.textContent = 'কাঁকশিয়ালী পরিবার';
   b.addEventListener('click', () => { setSlide(2); clearInterval(timer); timer = setInterval(() => setSlide(cur + 1), 6500); });
   slideBtns[slideBtns.length - 1].after(b); slideBtns.push(b);
   setSlide(cur);
