@@ -83,6 +83,15 @@ details.acc[open] .chev{transform:rotate(180deg)}
 .filter-btn.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:var(--mint)}
 .avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--teal));flex-shrink:0}
+/* photos */
+.ph{position:relative;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.person{width:100%;text-align:left;border-radius:12px;transition:background .2s}
+.person:hover{background:var(--surface2)}
+.modal{position:fixed;inset:0;z-index:130;background:rgba(3,10,20,.8);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);color:var(--ink);border-radius:20px;width:100%;max-height:92vh;overflow:auto}
+.count-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.8rem 0;min-width:76px;text-align:center}
 /* timeline */
 .tl{position:relative;padding-left:2rem}
 .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--line))}
@@ -189,6 +198,14 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" id="stats"></div>
 </section>
 
+<!-- COUNTDOWN -->
+<section id="countdown" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+  <div class="dark-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+    <div><div class="text-xs font-bold text-[#e6bd68]">পরবর্তী আয়োজন</div><h2 id="cd-title" class="serif text-2xl font-bold mt-1"></h2><p id="cd-place" class="text-sm text-slate-300 mt-1"></p></div>
+    <div id="cd-time" class="flex gap-2"></div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -263,6 +280,7 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
           <div class="text-sm t-muted leading-snug">অনুচ্ছেদে সাজানো গঠনতন্ত্র —<br><b class="text-[color:var(--ink)]">গঠনতন্ত্রই সংগঠনে প্রধান</b></div>
         </div>
         <a id="pdf-btn" href="constitution.pdf" download class="btn btn-gold w-full mt-4">📄 গঠনতন্ত্র PDF ডাউনলোড করুন</a>
+        <button type="button" class="pdf-view filter-btn w-full mt-3">👁️ ওয়েবসাইটেই PDF পড়ুন</button>
         <div class="flex gap-2 mt-4">
           <button id="acc-open" class="filter-btn">সব খুলুন</button>
           <button id="acc-close" class="filter-btn">সব বন্ধ করুন</button>
@@ -312,6 +330,21 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
     <p class="t-muted mt-3">যাঁদের হাত ধরে কাঁকশিয়ালী এগিয়েছে — বিদায়ী সভাপতি ও সাধারণ সম্পাদক গঠনতন্ত্র অনুযায়ী উপদেষ্টা পরিষদে যুক্ত থাকেন।</p>
   </div>
   <div id="archive-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</section>
+
+<!-- SENIORS -->
+<section id="seniors" class="py-24 bg-surface bd-t bd-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+      <span class="eyebrow">অগ্রজদের তালিকা</span>
+      <h2 class="h2 mt-3">সেশনভিত্তিক সিনিয়র</h2>
+      <p class="t-muted mt-3">সেশন বেছে নিন, অথবা নাম, বিভাগ, হল বা পেশা দিয়ে খুঁজুন।</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="senior-filters"></div>
+    <input id="senior-search" type="search" placeholder="সিনিয়র খুঁজুন…" aria-label="সিনিয়র খুঁজুন" class="block w-full max-w-md mx-auto mb-4 bg-surface bd rounded-xl px-4 py-3 outline-none">
+    <p id="senior-count" class="text-center text-sm t-muted mb-6"></p>
+    <div id="senior-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
 </section>
 
 <!-- EVENTS -->
@@ -401,7 +434,7 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
       <div class="md:col-span-6">
         <p class="serif text-white font-bold text-2xl mb-2">কাঁকশিয়ালী <span class="text-sm font-normal text-slate-400">(KakShiyali)</span></p>
         <p class="text-sm leading-relaxed max-w-md">ঢাকা বিশ্ববিদ্যালয়ে অধ্যয়নরত সাতক্ষীরা জেলার কালিগঞ্জ উপজেলার শিক্ষার্থীদের সংগঠন • স্থাপিত ১৪২৩ বঙ্গাব্দ / ২০১৬ খ্রিস্টাব্দ</p>
-        <p class="serif text-[#e6bd68] mt-4">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</p>
+        <p class="serif text-[#e6bd68] mt-4">“এসো সবাই ঢাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</p>
       </div>
       <div class="md:col-span-3">
         <p class="text-white font-semibold mb-3">দ্রুত লিংক</p>
@@ -412,9 +445,24 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
         <a href="https://forms.gle/8uqxG4jMJafLTXJX8" target="_blank" rel="noopener noreferrer" class="btn btn-gold !py-2.5 text-sm">সদস্য ফর্ম পূরণ করুন</a>
       </div>
     </div>
-    <p class="text-sm text-center pt-6">© ২০২৬ কাঁকশিয়ালী। সর্বস্বত্ব সংরক্ষিত।</p>
+    <p class="text-sm text-center pt-6">© <span id="year">২০২৬</span> কাঁকশিয়ালী। সর্বস্বত্ব সংরক্ষিত।</p>
   </div>
 </footer>
+
+<div class="modal" id="person-modal" role="dialog" aria-modal="true" aria-label="সদস্যের পরিচিতি">
+  <div class="modal-box max-w-sm p-6 text-center relative">
+    <button type="button" class="modal-close absolute top-3 right-4 text-xl" aria-label="বন্ধ করুন">✕</button>
+    <div id="person-body"></div>
+  </div>
+</div>
+<div class="modal" id="pdf-modal" role="dialog" aria-modal="true" aria-label="গঠনতন্ত্র">
+  <div class="modal-box max-w-4xl p-4">
+    <div class="flex justify-between items-center gap-3 mb-3"><b>গঠনতন্ত্র</b>
+      <span class="flex gap-2"><a id="pdf-newtab" target="_blank" rel="noopener" class="filter-btn">নতুন ট্যাবে খুলুন</a><button type="button" class="modal-close filter-btn">✕ বন্ধ</button></span></div>
+    <iframe id="pdf-frame" title="গঠনতন্ত্র PDF" class="w-full rounded-xl bd" style="height:75vh"></iframe>
+  </div>
+</div>
+<button type="button" id="share-btn" aria-label="ওয়েবসাইট শেয়ার করুন" class="fixed left-5 bottom-5 z-[60] btn btn-gold !py-2.5 !px-4 text-sm">🔗 শেয়ার</button>
 
 <button id="to-top" aria-label="উপরে যান">↑</button>
 
@@ -435,6 +483,28 @@ const CONTACT = {
 /* গঠনতন্ত্র PDF: ফাইলটি index.html এর পাশে constitution.pdf নামে রাখুন (অন্য নাম হলে এখানে বদলান) */
 const CONSTITUTION_PDF = 'constitution.pdf';
 
+/* ===== ছবি =====
+   সব ছবি photos/ ফোল্ডারে রাখুন। ফাইলের নাম কোডে লেখা নামের মতো হবে (ছোট হাতের অক্ষর)।
+   .jpg, .jpeg, .png, .webp যেকোনোটি চলবে। ছবি না থাকলে নামের আদ্যক্ষর দেখাবে। */
+
+/* ===== সিনিয়র তালিকা =====
+   উদাহরণ: {session:'২০১৮-২০১৯', name:'নাম', dept:'বিভাগ', hall:'হল', job:'বর্তমান পেশা', photo:'photos/seniors/nam.jpg', facebook:'', phone:''}
+   যাঁর অনুমতি আছে শুধু তাঁর ফোন/ফেসবুক দিন। */
+const SENIORS = [
+];
+
+/* ===== Google Sheet (ঐচ্ছিক) =====
+   Sheet > File > Share > Publish to web > CSV, তারপর লিংক এখানে বসান।
+   লিংক দিলে কোড না বদলেই আপডেট হবে।
+   সিনিয়র কলাম: session,name,dept,hall,job,photo,facebook,phone
+   নোটিশ কলাম: date,tag,title,body   (date লিখুন 2026-12-07 আকারে) */
+const SENIOR_SHEET_CSV = '';
+const NOTICE_SHEET_CSV = '';
+
+/* পরবর্তী অনুষ্ঠানের কাউন্টডাউন। date ফাঁকা বা পার হয়ে গেলে লুকানো থাকবে।
+   উদাহরণ: {title:'বার্ষিক বনভোজন', date:'2027-01-15T10:00:00+06:00', place:'সাতক্ষীরা'} */
+const NEXT_EVENT = {title:'', date:'', place:''};
+
 /* গ্যালারি: ছবি gallery/ ফোল্ডারে রেখে এখানে লাইন যোগ করুন।
    উদাহরণ: {src:'gallery/picnic-1.jpg', cap:'বার্ষিক বনভোজন ২০২৬', cat:'বনভোজন'}
    ফাঁকা থাকলে "শীঘ্রই আসছে" দেখাবে। */
@@ -445,7 +515,7 @@ const GALLERY = [
    {year:'২০২৫–২০২৬', president:'নাম', gs:'নাম', photo:'', note:'', members:['নাম১','নাম২']}
    ফাঁকা থাকলে "শীঘ্রই আসছে" দেখাবে। */
 const ARCHIVE = [
-  {year:'২০২৫–২০২৬', president:'ইমরান হোসেন', gs:'রিজভী আলম', note:'আংশিক কমিটি অনুমোদিত: ১৮ জুলাই ২০২৫ (গঠনতন্ত্র অনুচ্ছেদ-২৫ অনুযায়ী)।',
+  {year:'২০২৫–২০২৬', president:'ইমরান হোসেন', presidentPhoto:'photos/imran-hossain.jpg', gs:'রিজভী আলম', gsPhoto:'photos/rizvi-alam.jpg', note:'আংশিক কমিটি অনুমোদিত: ১৮ জুলাই ২০২৫ (গঠনতন্ত্র অনুচ্ছেদ-২৫ অনুযায়ী)।',
    members:[
     ['সহ-সভাপতি','তৃষ্ণা কুণ্ডু'],['সহ-সভাপতি','সাইদুল ইসলাম'],['সহ-সভাপতি','কাজী শাহেদ'],['সহ-সভাপতি','সজিত মন্ডল'],
     ['যুগ্ম সাধারণ সম্পাদক','আবু কালাম'],['যুগ্ম সাধারণ সম্পাদক','মেহেদী হাসান (লেদার)'],['যুগ্ম সাধারণ সম্পাদক','অভিজিৎ দত্ত'],['যুগ্ম সাধারণ সম্পাদক','মুজাহিদুল ইসলাম'],['যুগ্ম সাধারণ সম্পাদক','ফারিহা সুলতানা'],
@@ -461,11 +531,11 @@ const ARCHIVE = [
 
 const NAV = [
   ['#about','পরিচিতি'],['#constitution','গঠনতন্ত্র'],['#committee','রানিং কমিটি'],
-  ['#archive','আর্কাইভ'],['#events','কার্যক্রম'],['#gallery','গ্যালারি'],['#notices','নোটিশ'],['#contact','যোগাযোগ']
+  ['#archive','আর্কাইভ'],['#seniors','সিনিয়র'],['#events','কার্যক্রম'],['#gallery','গ্যালারি'],['#notices','নোটিশ'],['#contact','যোগাযোগ']
 ];
 
 const STATS = [
-  {n:10, suf:'+', label:'বছরের পথচলা', sub:'১লা বৈশাখ ১৪২৩ থেকে'},
+  {n:Math.floor((Date.now()-new Date('2016-04-14'))/31557600000), suf:'+', label:'বছরের পথচলা', sub:'১লা বৈশাখ ১৪২৩ থেকে'},
   {n:25, suf:'', label:'অনুচ্ছেদের গঠনতন্ত্র', sub:'গঠনতন্ত্রই প্রধান'},
   {n:15, suf:'', label:'সদস্যের কমিটির ভিত্তি', sub:'সাধারণ সভার কাছে জবাবদিহি'},
   {n:2,  suf:'', label:'সংসদীয় আসনের উপদেষ্টা', sub:'কালিগঞ্জ উপজেলা'}
@@ -513,20 +583,20 @@ const FIN_RULES = [
 /* কমিটি: cat = leadership | secretaries | wings | members
    photo দিলে ছবি দেখাবে, না দিলে নামের আদ্যক্ষর */
 const COMMITTEE = [
-  {cat:'leadership', spot:true, role:'সভাপতি', name:'তানিয়া রেহেমান', photo:'tania.jpeg', dept:'সাইকোলজি ডিপার্টমেন্ট (২০২১-২০২২ সেশন)'},
-  {cat:'leadership', spot:true, role:'সাধারণ সম্পাদক', name:'ফয়সাল আহমেদ', photo:'faisal.jpeg', dept:'একাউন্টিং ডিপার্টমেন্ট (২০২২-২০২৩ সেশন)'},
-  {cat:'leadership', title:'সহ-সভাপতি', people:[['','নাইম ইসলাম'],['','মেহেদী হাসান'],['','ইয়াসিন হোসেন']]},
-  {cat:'secretaries', title:'যুগ্ম সাধারণ সম্পাদক', people:[['','খাদিজা পারভীন (খুশি)'],['','পল্লবী ব্যানার্জী'],['','রাহুল সরকার'],['','সামিহা হক']]},
-  {cat:'secretaries', title:'সাংগঠনিক সম্পাদক', people:[['','আশরাফুল ইসলাম'],['','সুদিপা ঘোষ']]},
-  {cat:'secretaries', title:'অর্থ ও উপ-অর্থ সম্পাদক', people:[['অর্থ সম্পাদক','ফাতিমা বিনতে মোস্তফা'],['উপ-অর্থ সম্পাদক','রাকেশ মল্লিক']]},
-  {cat:'secretaries', title:'দপ্তর ও উপ-দপ্তর সম্পাদক', people:[['দপ্তর সম্পাদক','তাসনিম রহমান নিশাত'],['উপ-দপ্তর সম্পাদক','মো. রোকনুজ্জামান']]},
-  {cat:'wings', title:'প্রচার ও প্রকাশনা সম্পাদক', people:[['প্রচার ও প্রকাশনা সম্পাদক','ফরহাদ হোসেন'],['উপ-প্রচার ও প্রকাশনা সম্পাদক','সুজন প্রামান্য']]},
-  {cat:'wings', title:'শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক', people:[['শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক','আল-আমিন'],['উপ-শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক','আহসানুল রাফেদ']]},
-  {cat:'wings', title:'তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক', people:[['তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক','সাইমুন আলম'],['উপ-তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক','মোহিমা']]},
-  {cat:'wings', title:'ছাত্র কল্যাণ বিষয়ক সম্পাদক', people:[['ছাত্র কল্যাণ বিষয়ক সম্পাদক','মো. মুতাসিম বিল্লাহ'],['উপ-ছাত্র কল্যাণ বিষয়ক সম্পাদক','আনোয়ার']]},
-  {cat:'wings', title:'সাহিত্য সম্পাদক', people:[['সাহিত্য সম্পাদক','আসিফ সরদার'],['উপ-সাহিত্য সম্পাদক','মোছা. রুবিনা পারভীন']]},
-  {cat:'wings', title:'সংস্কৃতি, ক্রীড়া, আপ্যায়ন ও ত্রাণ', people:[['সংস্কৃতি বিষয়ক সম্পাদক','শুভ্র ঘোষ'],['ক্রীড়া বিষয়ক সম্পাদক','আল-আমিন'],['আপ্যায়ন বিষয়ক সম্পাদক','সামি মাহির'],['ত্রাণ ও দুর্যোগ বিষয়ক সম্পাদক','মাহফুজুর রহমান']]},
-  {cat:'members', title:'কার্যকরি সদস্য', wide:true, cols:true, people:[['','সুমাইয়া আফরিন'],['','শাফিনুর রহমান'],['','মো. আনোয়ারুস শাহাদাত'],['','মারিয়া মুস্তাকিম মেধা'],['','জয় কুণ্ডু'],['','মৃন্ময় ঘোষ'],['','শুভ্রজিৎ অধিকারী'],['','তৌফিক আহমেদ দ্বীপ'],['','ইমরান হাসান']]}
+  {cat:'leadership', spot:true, role:'সভাপতি', name:'তানিয়া রেহেমান', photo:'photos/tania.jpg', alt:'tania.jpeg', dept:'সাইকোলজি ডিপার্টমেন্ট (২০২১-২০২২ সেশন)'},
+  {cat:'leadership', spot:true, role:'সাধারণ সম্পাদক', name:'ফয়সাল আহমেদ', photo:'photos/faisal.jpg', alt:'faisal.jpeg', dept:'একাউন্টিং ডিপার্টমেন্ট (২০২২-২০২৩ সেশন)'},
+  {cat:'leadership', title:'সহ-সভাপতি', people:[['','নাইম ইসলাম','photos/naim-islam.jpg'],['','মেহেদী হাসান','photos/mehedi-hasan.jpg'],['','ইয়াসিন হোসেন','photos/yasin-hossain.jpg']]},
+  {cat:'secretaries', title:'যুগ্ম সাধারণ সম্পাদক', people:[['','খাদিজা পারভীন (খুশি)','photos/khadija-parvin.jpg'],['','পল্লবী ব্যানার্জী','photos/pallabi-banerjee.jpg'],['','রাহুল সরকার','photos/rahul-sarkar.jpg'],['','সামিহা হক','photos/samiha-haque.jpg']]},
+  {cat:'secretaries', title:'সাংগঠনিক সম্পাদক', people:[['','আশরাফুল ইসলাম','photos/ashraful-islam.jpg'],['','সুদিপা ঘোষ','photos/sudipa-ghosh.jpg']]},
+  {cat:'secretaries', title:'অর্থ ও উপ-অর্থ সম্পাদক', people:[['অর্থ সম্পাদক','ফাতিমা বিনতে মোস্তফা','photos/fatima-mostafa.jpg'],['উপ-অর্থ সম্পাদক','রাকেশ মল্লিক','photos/rakesh-mallik.jpg']]},
+  {cat:'secretaries', title:'দপ্তর ও উপ-দপ্তর সম্পাদক', people:[['দপ্তর সম্পাদক','তাসনিম রহমান নিশাত','photos/tasnim-nishat.jpg'],['উপ-দপ্তর সম্পাদক','মো. রোকনুজ্জামান','photos/rokonuzzaman.jpg']]},
+  {cat:'wings', title:'প্রচার ও প্রকাশনা সম্পাদক', people:[['প্রচার ও প্রকাশনা সম্পাদক','ফরহাদ হোসেন','photos/forhad-hossain.jpg'],['উপ-প্রচার ও প্রকাশনা সম্পাদক','সুজন প্রামান্য','photos/sujan-pramanya.jpg']]},
+  {cat:'wings', title:'শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক', people:[['শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক','আল-আমিন','photos/al-amin-education.jpg'],['উপ-শিক্ষা ও পাঠচক্র বিষয়ক সম্পাদক','আহসানুল রাফেদ','photos/ahsanul-rafed.jpg']]},
+  {cat:'wings', title:'তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক', people:[['তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক','সাইমুন আলম','photos/saimun-alam.jpg'],['উপ-তথ্য ও প্রযুক্তি বিষয়ক সম্পাদক','মোহিমা','photos/mohima.jpg']]},
+  {cat:'wings', title:'ছাত্র কল্যাণ বিষয়ক সম্পাদক', people:[['ছাত্র কল্যাণ বিষয়ক সম্পাদক','মো. মুতাসিম বিল্লাহ','photos/mutasim-billah.jpg'],['উপ-ছাত্র কল্যাণ বিষয়ক সম্পাদক','আনোয়ার','photos/anwar.jpg']]},
+  {cat:'wings', title:'সাহিত্য সম্পাদক', people:[['সাহিত্য সম্পাদক','আসিফ সরদার','photos/asif-sardar.jpg'],['উপ-সাহিত্য সম্পাদক','মোছা. রুবিনা পারভীন','photos/rubina-parvin.jpg']]},
+  {cat:'wings', title:'সংস্কৃতি, ক্রীড়া, আপ্যায়ন ও ত্রাণ', people:[['সংস্কৃতি বিষয়ক সম্পাদক','শুভ্র ঘোষ','photos/shuvro-ghosh.jpg'],['ক্রীড়া বিষয়ক সম্পাদক','আল-আমিন','photos/al-amin-sports.jpg'],['আপ্যায়ন বিষয়ক সম্পাদক','সামি মাহির','photos/sami-mahir.jpg'],['ত্রাণ ও দুর্যোগ বিষয়ক সম্পাদক','মাহফুজুর রহমান','photos/mahfuzur-rahman.jpg']]},
+  {cat:'members', title:'কার্যকরি সদস্য', wide:true, cols:true, people:[['','সুমাইয়া আফরিন','photos/sumaiya-afrin.jpg'],['','শাফিনুর রহমান','photos/shafinur-rahman.jpg'],['','মো. আনোয়ারুস শাহাদাত','photos/anwarus-shahadat.jpg'],['','মারিয়া মুস্তাকিম মেধা','photos/maria-medha.jpg'],['','জয় কুণ্ডু','photos/joy-kundu.jpg'],['','মৃন্ময় ঘোষ','photos/mrinmoy-ghosh.jpg'],['','শুভ্রজিৎ অধিকারী','photos/shubhrajit-adhikari.jpg'],['','তৌফিক আহমেদ দ্বীপ','photos/toufiq-dip.jpg'],['','ইমরান হাসান','photos/imran-hasan.jpg']]}
 ];
 const FILTERS = [['all','সব পদ'],['leadership','সভাপতি ও সাধারণ সম্পাদক'],['secretaries','যুগ্ম, সাংগঠনিক, অর্থ ও দপ্তর'],['wings','বিষয়ভিত্তিক সম্পাদক'],['members','কার্যকরি সদস্য']];
 
@@ -560,11 +630,43 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const initial = name => Array.from(name.replace(/^(মো\.|মোছা\.)\s*/,''))[0] || '•';
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chev = '<svg class="chev w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2.5" d="m6 9 6 6 6-6"/></svg>';
 
+/* ছবি লোড না হলে অন্য এক্সটেনশন চেষ্টা করে, শেষে আদ্যক্ষর দেখায় */
+function photoError(img) {
+  if (!img.dataset.queue) {
+    const base = img.getAttribute('src').replace(/\.(jpe?g|png|webp)$/i,'');
+    img.dataset.queue = [img.dataset.alt, ...['.jpeg','.png','.webp','.JPG'].map(x => base+x)].filter(Boolean).join('|');
+    img.dataset.i = 0;
+  }
+  const q = img.dataset.queue.split('|'), i = +img.dataset.i;
+  if (i >= q.length) return img.remove();
+  img.dataset.i = i+1; img.src = q[i];
+}
+const avatar = (name, photo, cls='avatar', alt='') => `<span class="ph ${cls}">${esc(initial(name))}${photo?`<img src="${esc(photo)}" data-alt="${esc(alt)}" alt="${esc(name)}" loading="lazy" onerror="photoError(this)">`:''}</span>`;
+
+/* প্রোফাইল পপ-আপ */
+let people = [];
+const personId = p => people.push(p) - 1;
+const webUrl = u => /^https?:\/\//i.test(u||'') ? u : '';
+function openPerson(i) {
+  const p = people[i]; if (!p) return;
+  $('#person-body').innerHTML = `${avatar(p.name,p.photo,'avatar !w-40 !h-40 !rounded-3xl text-5xl mx-auto',p.alt)}
+    <h3 class="serif text-2xl font-bold mt-4">${esc(p.name)}</h3>
+    ${[p.role,p.dept,p.session&&'সেশন: '+p.session,p.hall,p.job].filter(Boolean).map(x=>`<p class="t-muted text-sm mt-1">${esc(x)}</p>`).join('')}
+    <div class="flex justify-center gap-2 mt-4">${p.phone?`<a class="filter-btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,''))}">📞 কল</a>`:''}${webUrl(p.facebook)?`<a class="filter-btn" target="_blank" rel="noopener noreferrer" href="${esc(p.facebook)}">ফেসবুক</a>`:''}</div>`;
+  $('#person-modal').classList.add('open');
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-person]'); if (p) openPerson(+p.dataset.person);
+  if (e.target.classList.contains('modal') || e.target.closest('.modal-close')) closeModals();
+});
+function closeModals() { $$('.modal').forEach(m => m.classList.remove('open')); $('#pdf-frame').removeAttribute('src'); }
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
 /* ---------- ticker / nav ---------- */
-const tickItem = `<div class="inline-flex items-center gap-6"><span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span><span class="text-[#e6bd68]">◆</span><span class="text-emerald-300 font-semibold">“এসো সবাই দাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span><span class="text-[#e6bd68]">◆</span><span>কাঁকশিয়ালী — স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span><span class="text-[#e6bd68]">◆</span></div>`;
+const tickItem = `<div class="inline-flex items-center gap-6"><span>প্রতিষ্ঠিত: ১লা বৈশাখ ১৪২৩ বঙ্গাব্দ (১৪ই এপ্রিল ২০১৬ খ্রিস্টাব্দ) • ঢাকা বিশ্ববিদ্যালয়</span><span class="text-[#e6bd68]">◆</span><span class="text-emerald-300 font-semibold">“এসো সবাই ঢাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</span><span class="text-[#e6bd68]">◆</span><span>কাঁকশিয়ালী — স্বাধীন, অরাজনৈতিক ও সহযোগিতামূলক সংগঠন</span><span class="text-[#e6bd68]">◆</span></div>`;
 $('#ticker').innerHTML = tickItem + tickItem.replace('<div ','<div aria-hidden="true" ');
 $('#nav-desktop').innerHTML = NAV.map(([h,t]) => `<a href="${h}" class="nav-link" data-nav="${h}">${t}</a>`).join('');
 $('#mobile-menu').innerHTML = NAV.map(([h,t]) => `<a href="${h}" class="block py-2.5 font-semibold border-b bd-b">${t}</a>`).join('')
@@ -614,9 +716,10 @@ $('#finance-rules').innerHTML = FIN_RULES.map(([ic,t]) => `
 /* ---------- committee ---------- */
 let activeFilter = 'all';
 $('#committee-filters').innerHTML = FILTERS.map(([k,t],i) => `<button data-filter="${k}" class="filter-btn ${i===0?'active':''}">${t}</button>`).join('');
-function personRow([role,name]) {
-  return `<li class="flex items-center gap-3 py-1.5"><span class="avatar !w-9 !h-9 !rounded-lg text-sm">${initial(name)}</span>
-    <span class="min-w-0"><span class="block font-semibold leading-snug">${esc(name)}</span>${role?`<span class="block text-xs t-muted">${esc(role)}</span>`:''}</span></li>`;
+function personRow([role,name,photo], group) {
+  const id = personId({name, photo, role: role || group});
+  return `<li><button type="button" data-person="${id}" class="person flex items-center gap-3 p-1.5">${avatar(name,photo,'avatar !w-14 !h-14')}
+    <span class="min-w-0"><span class="block font-semibold leading-snug">${esc(name)}</span>${role?`<span class="block text-xs t-muted">${esc(role)}</span>`:''}</span></button></li>`;
 }
 function renderCommittee() {
   const q = $('#member-search').value.trim().toLowerCase();
@@ -628,19 +731,17 @@ function renderCommittee() {
   };
   const shown = COMMITTEE.filter(match);
   const spot = shown.filter(c => c.spot), rest = shown.filter(c => !c.spot);
-  $('#spotlight').innerHTML = spot.map((c,i) => `
-    <div class="card p-7 flex items-center gap-5 ${i?'border-l-4 !border-l-[color:var(--teal)]':'border-l-4 !border-l-[color:var(--navy2)]'}">
-      <span class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 bd bg-surface2 grid place-items-center">
-        <img src="${c.photo}" alt="${esc(c.name)}" class="w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${initial(c.name)}',className:'serif text-3xl font-bold t-teal'}))">
-      </span>
-      <div><span class="text-xs font-bold tracking-wider t-teal uppercase">${c.role}</span>
-        <h3 class="serif text-2xl font-bold mt-0.5">${esc(c.name)}</h3>
-        <p class="text-sm t-muted mt-1">${esc(c.dept)}</p></div>
-    </div>`).join('');
+  $('#spotlight').innerHTML = spot.map(c => `
+    <button type="button" data-person="${personId(c)}" class="card p-7 flex items-center gap-5 text-left">
+      ${avatar(c.name,c.photo,'avatar !w-28 !h-28 !rounded-2xl text-3xl',c.alt)}
+      <span><span class="block text-xs font-bold t-teal">${c.role}</span>
+        <span class="serif block text-2xl font-bold mt-0.5">${esc(c.name)}</span>
+        <span class="block text-sm t-muted mt-1">${esc(c.dept)}</span></span>
+    </button>`).join('');
   $('#committee-grid').innerHTML = rest.map(c => `
     <div class="card p-6 ${c.wide?'lg:col-span-2':''}">
       <div class="text-xs font-bold t-teal uppercase tracking-wider mb-2">${c.title}</div>
-      <ul class="${c.cols?'grid sm:grid-cols-2 md:grid-cols-3 gap-x-6':''}">${c.people.map(personRow).join('')}</ul>
+      <ul class="${c.cols?'grid sm:grid-cols-2 md:grid-cols-3 gap-x-6':''}">${c.people.map(p => personRow(p, c.title)).join('')}</ul>
     </div>`).join('');
   $('#no-result').classList.toggle('hidden', shown.length > 0);
 }
@@ -664,12 +765,16 @@ $('#events-grid').innerHTML = EVENTS.map(([d,t,p,loc,ic],i) => `
     <div class="text-xs font-semibold t-teal">📍 ${loc}</div>
   </div>`).join('');
 const tone = {emerald:'bg-emerald-400/15 text-emerald-300', amber:'bg-amber-400/15 text-amber-300'};
-$('#notice-list').innerHTML = NOTICES.map(([tag,c,t,p]) => `
-  <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm reveal">
-    <span class="text-xs font-semibold px-2.5 py-1 rounded ${tone[c]||tone.emerald}">${tag}</span>
-    <h3 class="text-lg font-bold mt-3 text-white">${t}</h3>
-    <p class="text-slate-300 text-sm mt-1.5 leading-relaxed">${p}</p>
-  </div>`).join('');
+function renderNotices(rows) {
+  $('#notice-list').innerHTML = rows.map(([tag,c,t,p,date]) => {
+    const age = (Date.now() - new Date(date)) / 864e5;
+    return `<div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+    <span class="text-xs font-semibold px-2.5 py-1 rounded ${tone[c]||tone.emerald}">${esc(tag)}</span>
+    ${age >= 0 && age <= 14 ? '<span class="text-xs font-bold px-2 py-1 ml-1 rounded bg-rose-500 text-white">নতুন</span>' : ''}
+    <h3 class="text-lg font-bold mt-3 text-white">${esc(t)}</h3>
+    <p class="text-slate-300 text-sm mt-1.5 leading-relaxed">${esc(p)}</p></div>`; }).join('');
+}
+renderNotices(NOTICES);
 $('#faq-list').innerHTML = FAQ.map(([q,a]) => `
   <details class="acc reveal"><summary><h3 class="font-semibold text-base sm:text-lg">${q}</h3>${chev}</summary><div class="acc-body"><p>${a}</p></div></details>`).join('');
 
@@ -694,8 +799,8 @@ $('#archive-grid').innerHTML = ARCHIVE.length ? ARCHIVE.map((a,i) => `
   <div class="card p-7 reveal d${i%3}">
     <span class="badge-art">${esc(a.year)}</span>
     <div class="mt-5 grid gap-3">
-      ${[['সভাপতি',a.president],['সাধারণ সম্পাদক',a.gs]].filter(x=>x[1]).map(([r,n]) => `
-      <div class="flex items-center gap-3"><span class="avatar">${initial(n)}</span><div><div class="text-xs t-muted">${r}</div><div class="font-bold">${esc(n)}</div></div></div>`).join('')}
+      ${[['সভাপতি',a.president,a.presidentPhoto],['সাধারণ সম্পাদক',a.gs,a.gsPhoto]].filter(x=>x[1]).map(([r,n,ph]) => `
+      <button type="button" data-person="${personId({name:n,photo:ph,role:r+' ('+a.year+')'})}" class="person flex items-center gap-4 p-1.5">${avatar(n,ph,'avatar !w-20 !h-20 !rounded-2xl text-2xl')}<span><span class="block text-xs t-muted">${r}</span><span class="block font-bold">${esc(n)}</span></span></button>`).join('')}
     </div>
     ${a.note ? `<p class="text-sm t-muted mt-4 leading-relaxed">${esc(a.note)}</p>` : ''}
     ${a.members && a.members.length ? `<details class="mt-4"><summary class="cursor-pointer text-sm font-semibold t-teal">পূর্ণ কমিটি দেখুন (${a.members.length} জন)</summary><ul class="mt-3 text-sm grid gap-1.5 max-h-72 overflow-auto pr-1">${a.members.map(m=>Array.isArray(m)?`<li><span class="font-semibold">${esc(m[1])}</span> <span class="t-muted text-xs">— ${esc(m[0])}</span></li>`:`<li>• ${esc(m)}</li>`).join('')}</ul></details>` : ''}
@@ -731,6 +836,69 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') openLB(gIdx + 1);
 });
 renderGallery();
+
+/* ---------- seniors ---------- */
+let seniors = SENIORS, session = 'all';
+const en = t => String(t).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+function renderSeniors() {
+  const sessions = [...new Set(seniors.map(x => x.session).filter(Boolean))].sort((a,b) => en(b).localeCompare(en(a)));
+  $('#senior-filters').innerHTML = seniors.length ? ['all',...sessions].map(x => `<button type="button" data-session="${esc(x)}" class="filter-btn ${x===session?'active':''}">${x==='all'?'সব সেশন':esc(x)}</button>`).join('') : '';
+  const q = en($('#senior-search').value.trim().toLowerCase());
+  const list = seniors.filter(x => (session==='all' || x.session===session) && en([x.name,x.dept,x.hall,x.job,x.session].join(' ').toLowerCase()).includes(q));
+  $('#senior-count').textContent = seniors.length ? `মোট ${bn(list.length)} জন` : '';
+  $('#senior-grid').innerHTML = list.map(x => `<button type="button" data-person="${personId(x)}" class="card p-4 flex items-center gap-4 text-left">
+      ${avatar(x.name,x.photo,'avatar !w-16 !h-16')}<span class="min-w-0"><span class="block font-bold">${esc(x.name)}</span>
+      <span class="block text-xs t-muted">${esc([x.dept,x.job].filter(Boolean).join(' • '))}</span><span class="block text-xs t-teal">${esc(x.session)}</span></span></button>`).join('')
+    || `<p class="col-span-full text-center t-muted py-8">${seniors.length?'কোনো ফলাফল পাওয়া যায়নি।':'সিনিয়রদের তালিকা শীঘ্রই যুক্ত করা হবে।'}</p>`;
+}
+$('#senior-filters').addEventListener('click', e => { const b = e.target.closest('[data-session]'); if (b) { session = b.dataset.session; renderSeniors(); } });
+$('#senior-search').addEventListener('input', renderSeniors);
+renderSeniors();
+
+/* ---------- Google Sheet CSV ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', quoted = false;
+  text = text.replace(/^\uFEFF/,'').replace(/\r/g,'');
+  for (let i=0; i<text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  row.push(cell); rows.push(row);
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i]||'').trim()])));
+}
+const loadSheet = (url, done) => url && fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => done(parseCSV(t))).catch(err => console.warn('Sheet লোড হয়নি:', err));
+loadSheet(SENIOR_SHEET_CSV, rows => { seniors = rows.filter(r => r.name); renderSeniors(); });
+loadSheet(NOTICE_SHEET_CSV, rows => renderNotices(rows.filter(r => r.title).sort((a,b) => b.date.localeCompare(a.date)).map(r => [r.tag||'নোটিশ','emerald',r.title,r.body,r.date])));
+
+/* ---------- countdown ---------- */
+const target = new Date(NEXT_EVENT.date).getTime();
+function tickCountdown() {
+  const left = target - Date.now();
+  $('#countdown').classList.toggle('hidden', !(left > 0));
+  if (!(left > 0)) return;
+  $('#cd-title').textContent = NEXT_EVENT.title; $('#cd-place').textContent = NEXT_EVENT.place;
+  $('#cd-time').innerHTML = [['দিন',864e5,1e9],['ঘণ্টা',36e5,24],['মিনিট',6e4,60],['সেকেন্ড',1e3,60]]
+    .map(([l,u,m]) => `<div class="count-box"><div class="serif text-2xl font-bold text-[#e6bd68]">${bn(Math.floor(left/u)%m)}</div><div class="text-xs">${l}</div></div>`).join('');
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* ---------- PDF viewer / share ---------- */
+$$('.pdf-view').forEach(b => b.addEventListener('click', () => {
+  $('#pdf-frame').src = CONSTITUTION_PDF; $('#pdf-newtab').href = CONSTITUTION_PDF; $('#pdf-modal').classList.add('open');
+}));
+$('#share-btn').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try {
+    if (navigator.share) await navigator.share({title:document.title, url:location.href});
+    else { await navigator.clipboard.writeText(location.href); b.textContent = '✅ লিংক কপি হয়েছে'; setTimeout(() => b.textContent = '🔗 শেয়ার', 2000); }
+  } catch (err) {}
+});
 
 /* ---------- hero slider ---------- */
 const slides = $$('.hero-bg-slide'), slideBtns = $$('.hero-slide-btn'), dots = $$('.hero-dot');
@@ -769,6 +937,8 @@ const so = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.nav === '#'+e.target.id));
 }), {rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s => so.observe(s));
+
+$('#year').textContent = bn(new Date().getFullYear());
 
 /* ---------- theme ---------- */
 const themeBtn = $('#theme-toggle');
