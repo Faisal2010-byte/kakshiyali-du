@@ -210,7 +210,7 @@
 
   /* ---------- হিরো: অপরাজেয় বাংলা (৩য় স্লাইড) ---------- */
   const s = document.createElement('div');
-  s.className = 'hero-bg-slide'; s.style.backgroundImage = "url('aparajeyo.png.jpeg')";
+  s.className = 'hero-bg-slide'; s.style.backgroundImage = "url('aparajeyo.png.png')";
   slides[slides.length - 1].after(s); slides.push(s);
   const d = document.createElement('span'); d.className = 'hero-dot';
   $('#hero-dots').appendChild(d); dots.push(d);
