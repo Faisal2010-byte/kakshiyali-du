@@ -155,6 +155,7 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
 <section class="relative text-white overflow-hidden bg-[#07192f]">
   <div class="hero-bg-slide active" style="background-image:url('curzon.png.jpeg')"></div>
   <div class="hero-bg-slide" style="background-image:url('river.png.jpeg')"></div>
+  <div class="hero-bg-slide" id="family-slide"></div>
   <div class="absolute inset-0 bg-gradient-to-r from-[#061426]/95 via-[#082038]/82 to-[#052923]/70 z-[1]"></div>
   <div class="absolute inset-0 pattern z-[1]"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20 pb-40 lg:pt-28 lg:pb-48">
@@ -179,11 +180,12 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
       <div class="lg:col-span-4">
         <div class="rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 p-6">
           <p class="serif text-lg leading-relaxed text-[#f1d28a]">“এসো সবাই ঢাবিতে পড়ি, সাতক্ষীরার কালিগঞ্জকে আলোকিত করি”</p>
-          <div class="mt-5 flex items-center justify-between gap-3">
-            <div class="flex gap-2" id="hero-dots" aria-hidden="true"><span class="hero-dot active"></span><span class="hero-dot"></span></div>
+          <div class="mt-5 flex flex-col items-start gap-3">
+            <div class="flex gap-2" id="hero-dots" aria-hidden="true"><span class="hero-dot active"></span><span class="hero-dot"></span><span class="hero-dot"></span></div>
             <div class="inline-flex gap-1 bg-black/30 rounded-xl p-1 text-xs">
               <button type="button" data-slide="0" class="hero-slide-btn px-3 py-2 rounded-lg font-semibold transition">কার্জন হল, ঢাবি</button>
               <button type="button" data-slide="1" class="hero-slide-btn px-3 py-2 rounded-lg font-semibold transition">কাঁকশিয়ালী নদী</button>
+              <button type="button" data-slide="2" class="hero-slide-btn px-3 py-2 rounded-lg font-semibold transition">কাঁকশিয়ালী পরিবার</button>
             </div>
           </div>
         </div>
@@ -306,7 +308,7 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
       <div class="reveal">
-        <span class="eyebrow">অনুমোদিত: ১৪ মে, ২০২৬ • সেশন ২০২৬–২০২৭</span>
+        <span class="eyebrow">অনুমোদিত: ২ মে, ২০২৬ • সেশন ২০২৬–২০২৭</span>
         <h2 class="h2 mt-3">কার্যনির্বাহী কমিটি (২০২৬–২০২৭)</h2>
         <p class="t-muted mt-2">কাঁকশিয়ালী গঠনতন্ত্র, অনুচ্ছেদ-২৩ অনুযায়ী আগামী এক বছরের জন্য অনুমোদিত কমিটি</p>
       </div>
@@ -334,16 +336,14 @@ html.dark .filter-btn.active{background:var(--mint);color:#07192f;border-color:v
 
 <!-- SENIORS -->
 <section id="seniors" class="py-24 bg-surface bd-t bd-b">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-      <span class="eyebrow">অগ্রজদের তালিকা</span>
-      <h2 class="h2 mt-3">সেশনভিত্তিক সিনিয়র</h2>
-      <p class="t-muted mt-3">সেশন বেছে নিন, অথবা নাম, বিভাগ, হল বা পেশা দিয়ে খুঁজুন।</p>
+      <span class="eyebrow">অগ্রজ ও সদস্য</span>
+      <h2 class="h2 mt-3">উপদেষ্টা ও সেশনভিত্তিক তালিকা</h2>
+      <p class="t-muted mt-3">তালিকা দেখতে সেশন বা উপদেষ্টায় ক্লিক করুন।</p>
     </div>
-    <div class="flex flex-wrap justify-center gap-2 mb-6" id="senior-filters"></div>
-    <input id="senior-search" type="search" placeholder="সিনিয়র খুঁজুন…" aria-label="সিনিয়র খুঁজুন" class="block w-full max-w-md mx-auto mb-4 bg-surface bd rounded-xl px-4 py-3 outline-none">
-    <p id="senior-count" class="text-center text-sm t-muted mb-6"></p>
-    <div id="senior-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <input id="senior-search" type="search" placeholder="নাম, বিভাগ, ইউনিয়ন বা রক্তের গ্রুপ দিয়ে খুঁজুন…" aria-label="তালিকায় খুঁজুন" class="block w-full max-w-md mx-auto mb-8 bg-surface bd rounded-xl px-4 py-3 outline-none">
+    <div id="senior-grid" class="grid gap-4"></div>
   </div>
 </section>
 
@@ -487,16 +487,178 @@ const CONSTITUTION_PDF = 'constitution.pdf';
    সব ছবি photos/ ফোল্ডারে রাখুন। ফাইলের নাম কোডে লেখা নামের মতো হবে (ছোট হাতের অক্ষর)।
    .jpg, .jpeg, .png, .webp যেকোনোটি চলবে। ছবি না থাকলে নামের আদ্যক্ষর দেখাবে। */
 
-/* ===== সিনিয়র তালিকা =====
-   উদাহরণ: {session:'২০১৮-২০১৯', name:'নাম', dept:'বিভাগ', hall:'হল', job:'বর্তমান পেশা', photo:'photos/seniors/nam.jpg', facebook:'', phone:''}
-   যাঁর অনুমতি আছে শুধু তাঁর ফোন/ফেসবুক দিন। */
+/* ===== সেশনভিত্তিক তালিকা ও উপদেষ্টা (ফোন নম্বর রাখা হয়নি) ===== */
 const SENIORS = [
+  {"session": "২০১৩-২০১৪", "name": "শেখ শাহ আলম", "dept": "লোকপ্রশাসন", "union": "কুশুলিয়া"},
+  {"session": "২০১৩-২০১৪", "name": "মো. জিল্লুর রহমান", "dept": "দর্শন", "union": "কুশুলিয়া"},
+  {"session": "২০১৩-২০১৪", "name": "রায়হানুল ইসলাম", "dept": "নৃবিজ্ঞান", "union": "কুশুলিয়া"},
+  {"session": "২০১৩-২০১৪", "name": "মাসুমা হাবিবা খান", "dept": "ভূগোল ও পরিবেশ", "union": "কুশুলিয়া"},
+  {"session": "২০১৩-২০১৪", "name": "মো. সেলিম হোসেন", "dept": "ফিন্যান্স", "union": "তারালী"},
+  {"session": "২০১৩-২০১৪", "name": "তাসনুভা বুবলি", "dept": "সমাজবিজ্ঞান", "union": "ধলবাড়িয়া"},
+  {"session": "২০১৩-২০১৪", "name": "তাইজুল ইসলাম", "dept": "ইতিহাস", "union": "কুশুলিয়া"},
+  {"session": "২০১৩-২০১৪", "name": "খাদিজাতুল কোবরা", "dept": "শান্তি ও সংঘর্ষ অধ্যয়ন", "union": "কুশুলিয়া"},
+  {"session": "২০১৪-২০১৫", "name": "দেবাশিষ দত্ত", "dept": "সমাজবিজ্ঞান", "union": "বিষ্ণুপুর"},
+  {"session": "২০১৪-২০১৫", "name": "আসাদ তুহিন", "dept": "শান্তি ও সংঘর্ষ", "job": "জনতা ব্যাংক"},
+  {"session": "২০১৪-২০১৫", "name": "স্নিগ্ধা সাথী", "dept": "ট্যুরিজম অ্যান্ড হসপিটালিটি ম্যানেজমেন্ট", "union": "ভাড়াশিমলা", "job": "বাংলাদেশ ডেভেলপমেন্ট ব্যাংক"},
+  {"session": "২০১৪-২০১৫", "name": "এস এন অ্যামি", "dept": "ইন্টারন্যাশনাল বিজনেস"},
+  {"session": "২০১৫-২০১৬", "name": "মোস্তাকিম আরাফাত রিয়াজ", "dept": "ম্যানেজমেন্ট", "union": "চাম্পাফুল", "blood": "A+"},
+  {"session": "২০১৫-২০১৬", "name": "শেখ মাছুম বিল্লাহ", "dept": "ইন্টারন্যাশনাল বিজনেস", "union": "মৌতলা"},
+  {"session": "২০১৫-২০১৬", "name": "পাপিয়া আফরীন (প্রিয়া)", "dept": "ইসলাম শিক্ষা", "union": "বিষ্ণুপুর"},
+  {"session": "২০১৫-২০১৬", "name": "তন্ময় মন্ডল", "dept": "ফিশারিজ", "union": "বিষ্ণুপুর"},
+  {"session": "২০১৫-২০১৬", "name": "সুমাইয়া ফারহা (রিমা)", "dept": "সমাজবিজ্ঞান", "union": "কুশুলিয়া"},
+  {"session": "২০১৫-২০১৬", "name": "রুবাইয়া ইয়াসমিন (রাখি)", "dept": "ব্যাংকিং অ্যান্ড ইন্স্যুরেন্স", "union": "তারালী"},
+  {"session": "২০১৫-২০১৬", "name": "মো. আল-আমিন হোসেন", "dept": "ব্যাংকিং অ্যান্ড ইন্স্যুরেন্স", "union": "রতনপুর", "note": "প্রয়াত"},
+  {"session": "২০১৫-২০১৬", "name": "মো. মিজানুর রহমান", "dept": "আরবী", "union": "নলতা"},
+  {"session": "২০১৬-২০১৭", "name": "শেখ আব্দুল্লাহ আল মামুন", "dept": "নৃবিজ্ঞান", "union": "কুশুলিয়া"},
+  {"session": "২০১৬-২০১৭", "name": "শেখ নাসিমা ইসলাম", "dept": "ম্যানেজমেন্ট", "union": "কুশুলিয়া"},
+  {"session": "২০১৬-২০১৭", "name": "মুহিবুল্লাহ আজাদী", "dept": "নৃবিজ্ঞান", "union": "কুশুলিয়া"},
+  {"session": "২০১৬-২০১৭", "name": "শাহরিয়ার আরব", "dept": "আরবী", "union": "নূরনগর"},
+  {"session": "২০১৬-২০১৭", "name": "জয় পাল", "dept": "হিসাববিজ্ঞান", "union": "তারালী"},
+  {"session": "২০১৬-২০১৭", "name": "মো. ইয়াসিন আলী", "dept": "ওএসএল", "union": "কৃষ্ণনগর"},
+  {"session": "২০১৬-২০১৭", "name": "সুস্মিতা সরকার", "dept": "সিএসই", "union": "নলতা"},
+  {"session": "২০১৬-২০১৭", "name": "মো. আরিফ জামান", "dept": "রাষ্ট্রবিজ্ঞান", "union": "মথুরেশপুর"},
+  {"session": "২০১৬-২০১৭", "name": "আরাবি হোসেন", "dept": "ম্যানেজমেন্ট", "union": "নলতা"},
+  {"session": "২০১৭-২০১৮", "name": "শেখ হাসিবুল হোসেন", "dept": "লোকপ্রশাসন", "union": "রতনপুর", "blood": "A+"},
+  {"session": "২০১৭-২০১৮", "name": "হাফিজুর রহমান", "dept": "উন্নয়ন অধ্যয়ন", "union": "কৃষ্ণনগর", "blood": "O+"},
+  {"session": "২০১৭-২০১৮", "name": "মো. আকরাম হোসেন", "dept": "আরবী"},
+  {"session": "২০১৭-২০১৮", "name": "সাইদুর রহমান সাগর", "dept": "ফিন্যান্স"},
+  {"session": "২০১৭-২০১৮", "name": "নাফিস সাদিক", "dept": "অর্থনীতি", "union": "কুশুলিয়া"},
+  {"session": "২০১৭-২০১৮", "name": "অনিশ সরদার", "dept": "প্রাণিবিদ্যা"},
+  {"session": "২০১৭-২০১৮", "name": "মো. শাহিনুর রহমান", "dept": "ব্যাংকিং"},
+  {"session": "২০১৭-২০১৮", "name": "ঐশ্বরিয়া দাস (ঐশী)", "dept": "আইন"},
+  {"session": "২০১৭-২০১৮", "name": "সুমি পারভীন", "dept": "ইসলাম শিক্ষা"},
+  {"session": "২০১৭-২০১৮", "name": "ফয়সাল মাহমুদ", "dept": "ফলিত রসায়ন", "job": "AD, BIWTA"},
+  {"session": "২০১৭-২০১৮", "name": "আহসান হাবিব (রাব্বি)", "dept": "ট্যুরিজম অ্যান্ড হসপিটালিটি"},
+  {"session": "২০১৭-২০১৮", "name": "শামিম রেজা", "dept": "সমাজবিজ্ঞান", "union": "ধলবাড়িয়া"},
+  {"session": "২০১৭-২০১৮", "name": "হোসেন আলী", "dept": "ইসলাম শিক্ষা"},
+  {"session": "২০১৭-২০১৮", "name": "শেখ ওমর তৌফিক", "dept": "উর্দু", "note": "প্রয়াত"},
+  {"session": "২০১৮-২০১৯", "name": "আসমা পারভীন স্বর্ণা", "dept": "ব্যাংকিং", "union": "মৌতলা", "blood": "O+"},
+  {"session": "২০১৮-২০১৯", "name": "কাজী রেজওয়ানা ইসলাম উক্তি", "dept": "স্বাস্থ্য অর্থনীতি", "union": "মৌতলা", "blood": "B+"},
+  {"session": "২০১৮-২০১৯", "name": "মো. নূর মোহাম্মদ", "dept": "সমাজকল্যাণ", "union": "কুশুলিয়া"},
+  {"session": "২০১৮-২০১৯", "name": "আব্দুর রহমান", "dept": "জাপানিজ স্টাডিজ", "union": "নলতা"},
+  {"session": "২০১৮-২০১৯", "name": "সাদিকুন সাদিকা", "dept": "আই.ই.আর", "union": "মৌতলা", "blood": "A+"},
+  {"session": "২০১৮-২০১৯", "name": "ফাতিমা তাসনীম (মিম)", "dept": "দর্শন", "union": "নূরনগর"},
+  {"session": "২০১৮-২০১৯", "name": "আবু হেনা রানা মারুফ ইমরান", "dept": "বাংলা", "union": "ধলবাড়িয়া"},
+  {"session": "২০১৮-২০১৯", "name": "প্রজিৎ দেবনাথ", "dept": "লেদার", "union": "মৌতলা"},
+  {"session": "২০১৮-২০১৯", "name": "মহেশ্বর হাউলী", "dept": "চারুকলা", "union": "ধলবাড়িয়া"},
+  {"session": "২০১৮-২০১৯", "name": "আমানুল্লাহ পারভেজ", "dept": "রাষ্ট্রবিজ্ঞান", "union": "বসুখালী"},
+  {"session": "২০১৮-২০১৯", "name": "রায়হান হোসেন", "dept": "আরবী", "union": "দক্ষিণ শ্রীপুর", "blood": "B+"},
+  {"session": "২০১৮-২০১৯", "name": "আওছাফুর রহমান", "dept": "JLL", "union": "রতনপুর"},
+  {"session": "২০১৯-২০২০", "name": "আশিক মোহাম্মদ", "dept": "ইসলামিক স্টাডিজ", "union": "কুশুলিয়া", "blood": "B+"},
+  {"session": "২০১৯-২০২০", "name": "আব্দুল গফফার (ইফতি)", "dept": "উর্দু", "union": "তারালী"},
+  {"session": "২০১৯-২০২০", "name": "আব্দুর রহমান", "dept": "আরবী", "union": "তারালী", "hall": "জহুরুল হক হল", "blood": "B+"},
+  {"session": "২০১৯-২০২০", "name": "রবিউল ইসলাম", "dept": "সমাজবিজ্ঞান", "union": "ভাড়াশিমলা"},
+  {"session": "২০১৯-২০২০", "name": "মুন্নি দাস", "dept": "সংস্কৃত", "union": "তারালী"},
+  {"session": "২০১৯-২০২০", "name": "আব্দুল কাদের", "dept": "বাংলা", "union": "কৃষ্ণনগর", "blood": "A+"},
+  {"session": "২০১৯-২০২০", "name": "তন্ময় ঘোষ প্রেম", "dept": "ফাইন্যান্স", "union": "ধলবাড়িয়া", "blood": "A+"},
+  {"session": "২০১৯-২০২০", "name": "জাকিরুল ইসলাম", "dept": "ইংরেজি", "union": "মথুরেশপুর"},
+  {"session": "২০১৯-২০২০", "name": "মোস্তফা অনিন্দ্য জামান", "dept": "দুর্যোগ ব্যবস্থাপনা", "union": "কৃষ্ণনগর"},
+  {"session": "২০১৯-২০২০", "name": "শেখ রাফিদ ইসলাম", "dept": "ইংরেজি", "union": "কুশুলিয়া"},
+  {"session": "২০১৯-২০২০", "name": "শরীফ হাসানুল বান্না", "dept": "সমাজবিজ্ঞান", "union": "বিষ্ণুপুর"},
+  {"session": "২০২০-২০২১", "name": "সাইদুল ইসলাম", "dept": "বাংলা"},
+  {"session": "২০২০-২০২১", "name": "অভিজিৎ দত্ত", "dept": "ট্যুরিজম অ্যান্ড হসপিটালিটি ম্যানেজমেন্ট"},
+  {"session": "২০২০-২০২১", "name": "নাফিজ ইকবাল", "dept": "ম্যানেজমেন্ট ইনফরমেশন সিস্টেমস"},
+  {"session": "২০২০-২০২১", "name": "রিজভী আলম", "dept": "রাষ্ট্রবিজ্ঞান"},
+  {"session": "২০২০-২০২১", "name": "আবু কালাম", "dept": "সমাজবিজ্ঞান"},
+  {"session": "২০২০-২০২১", "name": "সজিত মন্ডল", "dept": "ফলিত গণিত"},
+  {"session": "২০২০-২০২১", "name": "তৃষ্ণা কুণ্ডু", "dept": "শিক্ষা ও গবেষণা"},
+  {"session": "২০২০-২০২১", "name": "আলি হাসান ওয়াহিদ", "dept": "জার্নালিজম"},
+  {"session": "২০২০-২০২১", "name": "মেহেদি হাসান", "dept": "লেদার ইঞ্জিনিয়ারিং"},
+  {"session": "২০২০-২০২১", "name": "আবু নুরুন নবি", "dept": "পরিসংখ্যান"},
+  {"session": "২০২০-২০২১", "name": "মুজাহিদুল ইসলাম", "dept": "দুর্যোগ ব্যবস্থাপনা"},
+  {"session": "২০২০-২০২১", "name": "ইমরান হোসেন", "dept": "রাষ্ট্রবিজ্ঞান"},
+  {"session": "২০২০-২০২১", "name": "ফারিহা আক্তার", "dept": "মৃত্তিকা, পানি ও পরিবেশ"},
+  {"session": "২০২০-২০২১", "name": "কাজী শাহেদ হোসেন", "dept": "DSCR"},
+  {"session": "২০২১-২০২২", "name": "শামীম হোসেন", "dept": "DSCR", "union": "কুশুলিয়া", "blood": "O+"},
+  {"session": "২০২১-২০২২", "name": "নাইম ইসলাম", "dept": "ইতিহাস", "union": "নলতা", "blood": "AB+"},
+  {"session": "২০২১-২০২২", "name": "মেহেদী হাসান", "dept": "দর্শন", "union": "ধলবাড়িয়া", "blood": "B+"},
+  {"session": "২০২১-২০২২", "name": "তানিয়া রেহমান", "dept": "মনোবিজ্ঞান", "union": "মথুরেশপুর", "blood": "O+"},
+  {"session": "২০২১-২০২২", "name": "ইয়াসিন", "dept": "ফলিত রসায়ন", "union": "নলতা"},
+  {"session": "২০২২-২০২৩", "name": "আশরাফুল ইসলাম", "dept": "Nuclear Engineering", "union": "তারালী", "hall": "এফ. এইচ. হল", "blood": "B+"},
+  {"session": "২০২২-২০২৩", "name": "ফয়সাল আহমেদ", "dept": "Accounting", "union": "তারালী", "hall": "মাস্টারদা সূর্যসেন হল", "blood": "O+"},
+  {"session": "২০২২-২০২৩", "name": "ফাতিমা বিনতে মোস্তফা", "dept": "Accounting", "union": "ভাড়াশিমলা", "hall": "বাংলাদেশ-কুয়েত মৈত্রী হল", "blood": "A+"},
+  {"session": "২০২২-২০২৩", "name": "খাদিজা পারভীন", "dept": "Philosophy", "union": "মৌতলা", "hall": "রোকেয়া হল", "blood": "A-"},
+  {"session": "২০২২-২০২৩", "name": "সুদিপা ঘোষ", "dept": "Banking & Insurance", "union": "মথুরেশপুর", "hall": "শামসুন নাহার হল", "blood": "B+"},
+  {"session": "২০২২-২০২৩", "name": "রাহুল সরকার", "dept": "Math"},
+  {"session": "২০২২-২০২৩", "name": "পল্লবী ব্যানার্জী", "dept": "IER"},
+  {"session": "২০২২-২০২৩", "name": "সামিহা হক", "dept": "DS"},
+  {"session": "২০২৩-২০২৪", "name": "মো. মুতাসিম বিল্লাহ", "dept": "IHC", "union": "কৃষ্ণনগর", "hall": "মুহসীন হল", "blood": "O+"},
+  {"session": "২০২৩-২০২৪", "name": "আল আমিন", "dept": "বাংলা", "union": "তারালী", "hall": "মুহসীন হল", "blood": "B+"},
+  {"session": "২০২৩-২০২৪", "name": "তাসনীম রহমান নিশাত", "dept": "ISLM", "union": "মথুরেশপুর", "hall": "সুফিয়া কামাল হল", "blood": "B+"},
+  {"session": "২০২৩-২০২৪", "name": "সাইমুন আলম", "dept": "Banking", "union": "ভাড়াশিমলা", "hall": "মুহসীন হল", "blood": "B+"},
+  {"session": "২০২৩-২০২৪", "name": "ফরহাদ হোসেন", "dept": "ISLM", "union": "চাম্পাফুল", "hall": "জহুরুল হক হল"},
+  {"session": "২০২৩-২০২৪", "name": "আসিফ সরদার", "dept": "বাংলা", "hall": "সূর্যসেন হল"},
+  {"session": "২০২৪-২০২৫", "name": "আল-আমিন", "dept": "THM", "hall": "জসীমউদ্দীন হল"},
+  {"session": "২০২৪-২০২৫", "name": "সুজন পরামান্য", "dept": "IB", "hall": "জগন্নাথ হল"},
+  {"session": "২০২৪-২০২৫", "name": "মো. রোকনুজ্জামান", "dept": "বাংলা", "union": "তারালী", "hall": "জহুরুল হক হল"},
+  {"session": "২০২৪-২০২৫", "name": "রাকেশ মল্লিক", "dept": "Accounting", "union": "চাম্পাফুল", "hall": "জগন্নাথ হল"},
+  {"session": "২০২৪-২০২৫", "name": "মোছা. রুবিনা পারভীন", "dept": "IB", "union": "ভাড়াশিমলা", "hall": "সুফিয়া কামাল হল"},
+  {"session": "২০২৪-২০২৫", "name": "সামি মাহির", "dept": "OSL", "hall": "মুজিব হল"},
+  {"session": "২০২৪-২০২৫", "name": "মাহফুজুর রহমান", "dept": "ইসলামের ইতিহাস ও সংস্কৃতি", "hall": "মুজিব হল"},
+  {"session": "২০২৪-২০২৫", "name": "আহসানুল রাফেদ", "dept": "জাপানিজ স্টাডিজ", "union": "চাম্পাফুল", "hall": "জিয়া হল"},
+  {"session": "২০২৪-২০২৫", "name": "মোহিমা", "dept": "Islamic Studies", "hall": "শামসুন নাহার হল"},
+  {"session": "২০২৪-২০২৫", "name": "আনোয়ার হোসেন", "dept": "OSL", "hall": "বিজয় ৭১ হল"},
+  {"session": "২০২৫-২০২৬", "name": "তৌফিক আহমেদ দ্বীপ", "dept": "গ্রাফিক্স ডিজাইন", "union": "কুশুলিয়া", "hall": "স্যার এ. এফ. রহমান হল"},
+  {"session": "২০২৫-২০২৬", "name": "মৃন্ময় ঘোষ", "dept": "রাষ্ট্রবিজ্ঞান", "union": "মথুরেশপুর", "hall": "জগন্নাথ হল"},
+  {"session": "২০২৫-২০২৬", "name": "জয় কুণ্ডু", "dept": "অর্থনীতি", "union": "চাম্পাফুল", "hall": "জগন্নাথ হল"},
+  {"session": "২০২৫-২০২৬", "name": "শুভ্রজিৎ অধিকারী", "dept": "অর্থনীতি", "union": "চাম্পাফুল", "hall": "জগন্নাথ হল"},
+  {"session": "২০২৫-২০২৬", "name": "ইমরান হাসান", "dept": "ESOL", "union": "নলতা", "hall": "কবি জসীমউদ্দীন হল"},
+  {"session": "২০২৫-২০২৬", "name": "সুমাইয়া আফরিন", "dept": "ISLM", "union": "ধলবাড়িয়া", "hall": "শামসুন নাহার হল"},
+  {"session": "২০২৫-২০২৬", "name": "মো. আনোয়ারুস শাহাদাত", "union": "কৃষ্ণনগর"},
+  {"session": "২০২৫-২০২৬", "name": "মারিয়া মোস্তাকিম মেধা", "dept": "আইন", "union": "কৃষ্ণনগর"},
+  {"session": "২০২৫-২০২৬", "name": "শাফিনুর রহমান", "dept": "সংস্কৃত", "union": "বিষ্ণুপুর", "hall": "মুজিব হল"},
+];
+const ADVISORS = [
+  {"name": "শেখ রফিকুল ইসলাম", "dept": "মার্কেটিং", "union": "কুশুলিয়া", "session": "১৯৮৬-৮৭", "job": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান"},
+  {"name": "কাজী ফারুক হোসেন", "dept": "আইআর", "union": "দক্ষিণ শ্রীপুর"},
+  {"name": "জব্বার হোসেন", "dept": "সোশিওলজি", "union": "মৌতলা"},
+  {"name": "তাপসী ব্যানার্জী", "union": "চাম্পাফুল", "job": "পুষ্টি ও খাদ্যবিজ্ঞান"},
+  {"name": "মারুফ হোসাইন মোল্লা", "dept": "ইতিহাস", "union": "চাম্পাফুল", "session": "১৯৯৭-৯৮", "job": "সোনালী ব্যাংক"},
+  {"name": "ইলিয়াস হায়দার", "dept": "আইন", "union": "চাম্পাফুল", "job": "ভিপি, ব্যাংক এশিয়া"},
+  {"name": "মোকলেসুর রহমান", "dept": "প্রাণিবিদ্যা", "union": "মথুরেশপুর", "job": "প্রভাষক, প্রাণিবিদ্যা, ঢাবি"},
+  {"name": "সাকির মোস্তফা", "dept": "বাংলা", "union": "রতনপুর", "job": "সহকারী অধ্যাপক, নজরুল বিশ্ববিদ্যালয়"},
+  {"name": "মাহমুদুল হাসান রানা", "dept": "আইআর", "union": "নলতা", "job": "CD, Fujifilm India"},
+  {"name": "ফারুক হোসেন", "dept": "ইংরেজি", "union": "তারালী", "job": "উপ-সম্পাদক, প্রথম আলো"},
+  {"name": "কাজী শাহেদ হোসেন", "dept": "এমআইএস", "union": "মথুরেশপুর", "job": "শিক্ষা ক্যাডার"},
+  {"name": "শাহীন হোসেন", "union": "নলতা", "session": "২০০২-০৩", "job": "ট্যাক্স ক্যাডার"},
+  {"name": "রাখী ব্যানার্জী", "union": "চাম্পাফুল", "job": "এসিল্যান্ড, নড়াইল"},
+  {"name": "সামিউল ইসলাম", "dept": "গণিত", "union": "মথুরেশপুর", "job": "UNO, কসবা, ব্রাহ্মণবাড়িয়া"},
+  {"name": "তাপস কর্মকার", "union": "নলতা", "job": "ASP (RAB-10)"},
+  {"name": "আশরাফুর রহমান সোহাগ", "union": "তারালী", "job": "অ্যাডমিন (AC)"},
+  {"name": "ইরুফা সুলতানা", "dept": "লোকপ্রশাসন", "union": "কুশুলিয়া", "job": "UNO"},
+  {"name": "রিপন হোসাইন", "dept": "বোটানি", "union": "কৃষ্ণনগর", "job": "RO, গৃহায়ন ও গণপূর্ত"},
+  {"name": "নাসির উদ্দীন", "dept": "রাষ্ট্রবিজ্ঞান", "union": "তারালী", "session": "২০০৮-০৯", "job": "DTC, বাগেরহাট"},
+  {"name": "রুহুল আমিন", "union": "চাম্পাফুল", "job": "সমাজসেবা কর্মকর্তা, পটুয়াখালী"},
+  {"name": "ইউনুস আলী", "union": "মথুরেশপুর"},
+  {"name": "মারুফ হোসেন", "dept": "ফাইন্যান্স", "union": "রতনপুর", "job": "ফাইন্যান্স, ঢাকা ব্যাংক"},
+  {"name": "রাসেল রহমান", "dept": "AIS", "union": "ভাড়াশিমলা", "job": "DSCC"},
+  {"name": "মুজাহিদ আল মনজুর", "union": "চাম্পাফুল", "job": "এডি, জাতীয় সংসদ"},
+  {"name": "মো. গোলাম রউফ খান", "dept": "রাষ্ট্রবিজ্ঞান", "union": "রতনপুর", "job": "অতিরিক্ত ডিআইজি, পিবিআই"},
+  {"name": "কাজী ওয়াজেদ আলী", "union": "মৌতলা", "job": "পরিদর্শক, ডিবি, রমনা"},
+  {"name": "রফিকুল ইসলাম", "dept": "সমাজবিজ্ঞান", "union": "বিষ্ণুপুর", "job": "সমাজসেবা কর্মকর্তা"},
+  {"name": "সেলিম হোসেন", "dept": "ফিন্যান্স", "union": "তারালী", "job": "পেট্রোবাংলা"},
+  {"name": "ফারুখ হোসেন", "dept": "হিসাববিজ্ঞান", "job": "তিতাস গ্যাস"},
+  {"name": "মাসুমা হাবিবা খান", "dept": "ভূগোল ও পরিবেশ", "union": "কুশুলিয়া", "job": "বিসিএস (শিক্ষা)"},
+  {"name": "জিল্লুর রহমান", "dept": "দর্শন", "union": "কুশুলিয়া", "job": "বিসিএস (শিক্ষা)"},
+  {"name": "মনিরুল ইসলাম প্রিজম", "dept": "রাষ্ট্রবিজ্ঞান", "union": "নলতা", "session": "২০০৫-০৬", "job": "বিসিএস (শিক্ষা)"},
+  {"name": "মোস্তাহিদ মুন", "dept": "রাষ্ট্রবিজ্ঞান", "union": "নলতা", "job": "কাতার অ্যাম্বাসি"},
+  {"name": "নাজমুল হাসান", "union": "নলতা", "job": "ডাক্তার"},
+  {"name": "নাজমুস সাদাত", "dept": "রাষ্ট্রবিজ্ঞান", "union": "কৃষ্ণনগর", "job": "কাস্টমস"},
+  {"name": "সাইফুল ইসলাম", "dept": "লোকপ্রশাসন", "union": "কলারোয়া", "job": "কাস্টমস"},
+  {"name": "সঞ্জিত দেবনাথ", "dept": "গণিত", "union": "চাম্পাফুল"},
+  {"name": "তাহের আল মিসবাহ", "dept": "ইতিহাস", "union": "ধলবাড়িয়া"},
+  {"name": "আমিনুর ইসলাম", "union": "কালিগঞ্জ", "job": "রাজনীতিবিদ"},
+  {"name": "সাইদুর রহমান", "blood": "O+"},
+  {"name": "নাজমুল ইসলাম"},
+  {"name": "মেহেদী হাসান"},
+  {"name": "নীহার রহমান"},
+  {"name": "সামিয়া নাজ"},
 ];
 
 /* ===== Google Sheet (ঐচ্ছিক) =====
    Sheet > File > Share > Publish to web > CSV, তারপর লিংক এখানে বসান।
    লিংক দিলে কোড না বদলেই আপডেট হবে।
-   সিনিয়র কলাম: session,name,dept,hall,job,photo,facebook,phone
+   সিনিয়র কলাম: session,name,dept,union,hall,job,blood,photo
    নোটিশ কলাম: date,tag,title,body   (date লিখুন 2026-12-07 আকারে) */
 const SENIOR_SHEET_CSV = '';
 const NOTICE_SHEET_CSV = '';
@@ -531,7 +693,7 @@ const ARCHIVE = [
 
 const NAV = [
   ['#about','পরিচিতি'],['#constitution','গঠনতন্ত্র'],['#committee','রানিং কমিটি'],
-  ['#archive','আর্কাইভ'],['#seniors','সিনিয়র'],['#events','কার্যক্রম'],['#gallery','গ্যালারি'],['#notices','নোটিশ'],['#contact','যোগাযোগ']
+  ['#archive','আর্কাইভ'],['#seniors','উপদেষ্টা ও সিনিয়র'],['#events','কার্যক্রম'],['#gallery','গ্যালারি'],['#notices','নোটিশ'],['#contact','যোগাযোগ']
 ];
 
 const STATS = [
@@ -583,7 +745,7 @@ const FIN_RULES = [
 /* কমিটি: cat = leadership | secretaries | wings | members
    photo দিলে ছবি দেখাবে, না দিলে নামের আদ্যক্ষর */
 const COMMITTEE = [
-  {cat:'leadership', spot:true, role:'সভাপতি', name:'তানিয়া রেহেমান', photo:'photos/tania.jpg', alt:'tania.jpeg', dept:'সাইকোলজি ডিপার্টমেন্ট (২০২১-২০২২ সেশন)'},
+  {cat:'leadership', spot:true, role:'সভাপতি', name:'তানিয়া রেহমান', photo:'photos/tania.jpg', alt:'tania.jpeg', dept:'সাইকোলজি ডিপার্টমেন্ট (২০২১-২০২২ সেশন)'},
   {cat:'leadership', spot:true, role:'সাধারণ সম্পাদক', name:'ফয়সাল আহমেদ', photo:'photos/faisal.jpg', alt:'faisal.jpeg', dept:'একাউন্টিং ডিপার্টমেন্ট (২০২২-২০২৩ সেশন)'},
   {cat:'leadership', title:'সহ-সভাপতি', people:[['','নাইম ইসলাম','photos/naim-islam.jpg'],['','মেহেদী হাসান','photos/mehedi-hasan.jpg'],['','ইয়াসিন হোসেন','photos/yasin-hossain.jpg']]},
   {cat:'secretaries', title:'যুগ্ম সাধারণ সম্পাদক', people:[['','খাদিজা পারভীন (খুশি)','photos/khadija-parvin.jpg'],['','পল্লবী ব্যানার্জী','photos/pallabi-banerjee.jpg'],['','রাহুল সরকার','photos/rahul-sarkar.jpg'],['','সামিহা হক','photos/samiha-haque.jpg']]},
@@ -602,15 +764,20 @@ const FILTERS = [['all','সব পদ'],['leadership','সভাপতি ও �
 
 const TIMELINE = [
   ['১৪ এপ্রিল ২০১৬','কাঁকশিয়ালীর প্রতিষ্ঠা (১লা বৈশাখ ১৪২৩ বঙ্গাব্দ), ঢাকা বিশ্ববিদ্যালয়।'],
-  ['১৪ মে ২০২৬','২০২৬–২০২৭ সেশনের কার্যনির্বাহী কমিটি অনুমোদিত।'],
-  ['মে ২০২৬','বার্ষিক বনভোজন ও ফল উৎসব।'],
-  ['সেপ্টেম্বর ২০২৬','নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা।'],
-  ['নভেম্বর ২০২৬','তৃতীয় মাসিক সাধারণ সভা।']
+  ['২ মে ২০২৬','২০২৬–২০২৭ সেশনের কার্যনির্বাহী কমিটি অনুমোদিত।'],
+  ['১৫ মে ২০২৬','ফল উৎসব।'],
+  ['৩০ মে ২০২৬','বার্ষিক বনভোজন ও মিলনমেলা।'],
+  ['৩ জুলাই ২০২৬','প্রীতি ক্রিকেট ম্যাচ, ভাবনা চত্বর, ঢাকা বিশ্ববিদ্যালয়।'],
+  ['৭ আগস্ট ২০২৬','দ্বিতীয় মাসিক সাধারণ সভা।'],
+  ['১১ সেপ্টেম্বর ২০২৬','নবীনবরণ ও ক্যারিয়ার আড্ডা।'],
+  ['নভেম্বর ২০২৬','তৃতীয় মাসিক সাধারণ সভা।'],
+  ['ডিসেম্বর ২০২৬','কলেজ ক্যাম্পেইনের পরিকল্পনা।']
 ];
 const EVENTS = [
-  ['সেপ্টেম্বর ২০২৬','নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা ২০২৬','নবীন শিক্ষার্থীদের বরণ এবং সিনিয়র ও অগ্রজদের দিকনির্দেশনায় ক্যারিয়ার ও একাডেমিক মতবিনিময় আয়োজন।','ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস','🎓'],
-  ['মে ২০২৬','বার্ষিক বনভোজন ২০২৬','সাতক্ষীরার মোজাফফর গার্ডেন এন্ড রিসোর্টে দিনব্যাপী আনন্দভ্রমণ, ক্রীড়া, র‍্যাফেল ড্র ও মিলনমেলা।','মোজাফফর গার্ডেন এন্ড রিসোর্ট, সাতক্ষীরা','🌴'],
-  ['মে ২০২৬','ফল উৎসব ও কার্যনির্বাহী সভা','ঐতিহাসিক বটতলায় মৌসুমি ফলের আয়োজন ও ২০২৬–২০২৭ সেশনের কার্যক্রমের সূচনা সভা।','ঐতিহাসিক বটতলা, ঢাকা বিশ্ববিদ্যালয়','🍉']
+  ['১১ সেপ্টেম্বর ২০২৬','নবীনবরণ সংবর্ধনা ও ক্যারিয়ার আড্ডা ২০২৬','নবীন শিক্ষার্থীদের বরণ এবং সিনিয়র ও অগ্রজদের দিকনির্দেশনায় ক্যারিয়ার ও একাডেমিক মতবিনিময় আয়োজন।','ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস','🎓'],
+  ['৩ জুলাই ২০২৬','প্রীতি ক্রিকেট ম্যাচ','সদস্যদের মধ্যে সৌহার্দ্য ও ভ্রাতৃত্ববোধ বাড়াতে কাঁকশিয়ালীর প্রীতি ক্রিকেট ম্যাচ।','ভাবনা চত্বর, ঢাকা বিশ্ববিদ্যালয়','🏏'],
+  ['৩০ মে ২০২৬','বার্ষিক বনভোজন ও মিলনমেলা ২০২৬','সাতক্ষীরার মোজাফফর গার্ডেন এন্ড রিসোর্টে দিনব্যাপী আনন্দভ্রমণ, ক্রীড়া, র‍্যাফেল ড্র ও মিলনমেলা।','মোজাফফর গার্ডেন এন্ড রিসোর্ট, সাতক্ষীরা','🌴'],
+  ['১৫ মে ২০২৬','ফল উৎসব ও কার্যনির্বাহী সভা','ঐতিহাসিক বটতলায় মৌসুমি ফলের আয়োজন ও ২০২৬–২০২৭ সেশনের কার্যক্রমের সূচনা সভা।','ঐতিহাসিক বটতলা, ঢাকা বিশ্ববিদ্যালয়','🍉']
 ];
 const NOTICES = [
   ['নভেম্বর ২০২৬','emerald','তৃতীয় মাসিক সাধারণ সভা সম্পন্ন','ঐতিহাসিক বটতলায় ২০২৬–২০২৭ সেশনের তৃতীয় মাসিক সাধারণ সভা ও সাংগঠনিক কর্মপরিকল্পনা নিয়ে আলোচনা অনুষ্ঠিত হয়েছে।'],
@@ -652,10 +819,10 @@ const personId = p => people.push(p) - 1;
 const webUrl = u => /^https?:\/\//i.test(u||'') ? u : '';
 function openPerson(i) {
   const p = people[i]; if (!p) return;
-  $('#person-body').innerHTML = `${avatar(p.name,p.photo,'avatar !w-40 !h-40 !rounded-3xl text-5xl mx-auto',p.alt)}
+  $('#person-body').innerHTML = `${p.noPhoto?'':avatar(p.name,p.photo,'avatar !w-40 !h-40 !rounded-3xl text-5xl mx-auto',p.alt)}
     <h3 class="serif text-2xl font-bold mt-4">${esc(p.name)}</h3>
-    ${[p.role,p.dept,p.session&&'সেশন: '+p.session,p.hall,p.job].filter(Boolean).map(x=>`<p class="t-muted text-sm mt-1">${esc(x)}</p>`).join('')}
-    <div class="flex justify-center gap-2 mt-4">${p.phone?`<a class="filter-btn" href="tel:${esc(String(p.phone).replace(/[^\d+]/g,''))}">📞 কল</a>`:''}${webUrl(p.facebook)?`<a class="filter-btn" target="_blank" rel="noopener noreferrer" href="${esc(p.facebook)}">ফেসবুক</a>`:''}</div>`;
+    ${[p.role,p.dept,p.session&&'সেশন: '+p.session,p.hall,p.union&&'ইউনিয়ন: '+p.union,p.job,p.blood&&'রক্তের গ্রুপ: '+p.blood,p.note].filter(Boolean).map(x=>`<p class="t-muted text-sm mt-1">${esc(x)}</p>`).join('')}
+    <div class="flex justify-center gap-2 mt-4">${webUrl(p.facebook)?`<a class="filter-btn" target="_blank" rel="noopener noreferrer" href="${esc(p.facebook)}">ফেসবুক</a>`:''}</div>`;
   $('#person-modal').classList.add('open');
 }
 document.addEventListener('click', e => {
@@ -756,13 +923,13 @@ renderCommittee();
 /* ---------- events / notices / faq / contact ---------- */
 $('#timeline').innerHTML = TIMELINE.map(([d,t]) => `<div class="tl-item"><div class="text-xs font-bold t-gold">${d}</div><p class="text-sm t-muted leading-relaxed mt-1">${t}</p></div>`).join('');
 $('#events-grid').innerHTML = EVENTS.map(([d,t,p,loc,ic],i) => `
-  <div class="card p-7 reveal d${i%3} ${i===0?'md:col-span-2':''}">
+  <div class="card p-7 reveal d${i%3} ${i===0||i===3?'md:col-span-2':''}">
     <div class="flex items-center justify-between mb-4">
       <span class="badge-art">${d}</span><span class="text-2xl">${ic}</span>
     </div>
     <h3 class="font-bold text-xl mb-2">${t}</h3>
     <p class="text-sm t-muted leading-relaxed mb-4">${p}</p>
-    <div class="text-xs font-semibold t-teal">📍 ${loc}</div>
+    ${loc?`<div class="text-xs font-semibold t-teal">📍 ${loc}</div>`:''}
   </div>`).join('');
 const tone = {emerald:'bg-emerald-400/15 text-emerald-300', amber:'bg-amber-400/15 text-amber-300'};
 function renderNotices(rows) {
@@ -837,21 +1004,24 @@ addEventListener('keydown', e => {
 });
 renderGallery();
 
-/* ---------- seniors ---------- */
-let seniors = SENIORS, session = 'all';
+/* ---------- advisors + seniors (ক্লিক করলে খোলে) ---------- */
+let seniors = SENIORS;
 const en = t => String(t).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 function renderSeniors() {
-  const sessions = [...new Set(seniors.map(x => x.session).filter(Boolean))].sort((a,b) => en(b).localeCompare(en(a)));
-  $('#senior-filters').innerHTML = seniors.length ? ['all',...sessions].map(x => `<button type="button" data-session="${esc(x)}" class="filter-btn ${x===session?'active':''}">${x==='all'?'সব সেশন':esc(x)}</button>`).join('') : '';
   const q = en($('#senior-search').value.trim().toLowerCase());
-  const list = seniors.filter(x => (session==='all' || x.session===session) && en([x.name,x.dept,x.hall,x.job,x.session].join(' ').toLowerCase()).includes(q));
-  $('#senior-count').textContent = seniors.length ? `মোট ${bn(list.length)} জন` : '';
-  $('#senior-grid').innerHTML = list.map(x => `<button type="button" data-person="${personId(x)}" class="card p-4 flex items-center gap-4 text-left">
-      ${avatar(x.name,x.photo,'avatar !w-16 !h-16')}<span class="min-w-0"><span class="block font-bold">${esc(x.name)}</span>
-      <span class="block text-xs t-muted">${esc([x.dept,x.job].filter(Boolean).join(' • '))}</span><span class="block text-xs t-teal">${esc(x.session)}</span></span></button>`).join('')
-    || `<p class="col-span-full text-center t-muted py-8">${seniors.length?'কোনো ফলাফল পাওয়া যায়নি।':'সিনিয়রদের তালিকা শীঘ্রই যুক্ত করা হবে।'}</p>`;
+  const hit = x => en([x.name,x.dept,x.union,x.hall,x.job,x.blood,x.session].join(' ').toLowerCase()).includes(q);
+  const sessions = [...new Set(seniors.map(x => x.session))].sort((a,b) => en(b).localeCompare(en(a)));
+  const groups = [['উপদেষ্টা পরিষদ', ADVISORS.map(x => ({...x, noPhoto:true}))],
+    ...sessions.map(s => ['সেশন '+s, seniors.filter(x => x.session === s)])];
+  $('#senior-grid').innerHTML = groups.map(([title,all]) => {
+    const list = all.filter(hit); if (!list.length) return '';
+    return `<details class="acc" ${q?'open':''}><summary><h3 class="font-bold text-lg">${esc(title)}</h3><span class="badge-art">${bn(list.length)} জন</span>${chev}</summary>
+      <div class="acc-body grid sm:grid-cols-2 gap-3">${list.map(x => `<button type="button" data-person="${personId(x)}" class="person bd flex items-center gap-3 p-3">
+        ${x.noPhoto?'':avatar(x.name,x.photo)}<span class="min-w-0"><span class="block font-bold" style="color:var(--ink)">${esc(x.name)}${x.note?` <span class="text-xs t-gold">(${esc(x.note)})</span>`:''}</span>
+        <span class="block text-xs">${esc([x.dept,x.job].filter(Boolean).join(' • '))}</span>
+        <span class="block text-xs t-teal">${esc([x.union,x.hall,x.blood].filter(Boolean).join(' • '))}</span></span></button>`).join('')}</div></details>`;
+  }).join('') || '<p class="text-center t-muted py-8">কোনো ফলাফল পাওয়া যায়নি।</p>';
 }
-$('#senior-filters').addEventListener('click', e => { const b = e.target.closest('[data-session]'); if (b) { session = b.dataset.session; renderSeniors(); } });
 $('#senior-search').addEventListener('input', renderSeniors);
 renderSeniors();
 
@@ -899,6 +1069,15 @@ $('#share-btn').addEventListener('click', async e => {
     else { await navigator.clipboard.writeText(location.href); b.textContent = '✅ লিংক কপি হয়েছে'; setTimeout(() => b.textContent = '🔗 শেয়ার', 2000); }
   } catch (err) {}
 });
+
+/* পরিবারের ছবি: poribar.jpg (বা .jpeg/.png) index.html এর পাশে রাখুন */
+(function findFamily(names) {
+  if (!names.length) return;
+  const img = new Image();
+  img.onload = () => $('#family-slide').style.backgroundImage = `url('${names[0]}')`;
+  img.onerror = () => findFamily(names.slice(1));
+  img.src = names[0];
+})(['poribar.jpg','poribar.jpeg','poribar.png','poribar.jpg.jpeg','poribar.png.jpeg']);
 
 /* ---------- hero slider ---------- */
 const slides = $$('.hero-bg-slide'), slideBtns = $$('.hero-slide-btn'), dots = $$('.hero-dot');
@@ -950,6 +1129,5 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
 });
 </script>
-<script src="kakshiyali-update.js"></script>
 </body>
 </html>
