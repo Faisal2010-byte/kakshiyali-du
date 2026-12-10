@@ -605,6 +605,7 @@ const SENIORS = [
   {"session": "২০২৫-২০২৬", "name": "ইমরান হাসান", "dept": "ESOL", "union": "নলতা", "hall": "কবি জসীমউদ্দীন হল", "photo": "photos/imran-hasan.jpg"},
   {"session": "২০২৫-২০২৬", "name": "সুমাইয়া আফরিন", "dept": "তথ্যবিজ্ঞান ও গ্রন্থাগার ব্যবস্থাপনা", "union": "ধলবাড়িয়া", "hall": "শামসুন নাহার হল", "photo": "photos/sumaiya-afrin.jpg"},
   {"session": "২০২৫-২০২৬", "name": "মো. আনোয়ারুস শাহাদাত", "union": "কৃষ্ণনগর", "photo": "photos/anwarus-shahadat.jpg"},
+  {"session": "২০২৫-২০২৬", "name": "মারিয়া মোস্তাকিম মেধা", "dept": "আইন", "union": "কৃষ্ণনগর", "photo": "photos/maria-medha.jpg"},
   {"session": "২০২৫-২০২৬", "name": "শাফিনুর রহমান", "dept": "সংস্কৃত", "union": "বিষ্ণুপুর", "hall": "মুজিব হল", "photo": "photos/shafinur-rahman.jpg"},
   {"session": "২০২৫-২০২৬", "name": "মিসবাহুল হাসান", "dept": "ভাষাবিজ্ঞান", "photo": "photos/misbahul-hasan.jpg"},
 ];
@@ -670,6 +671,19 @@ const NEXT_EVENT = {title:'', date:'', place:''};
 /* গ্যালারি: ছবি gallery/ ফোল্ডারে রেখে এখানে লাইন যোগ করুন।
    উদাহরণ: {src:'gallery/picnic-1.jpg', cap:'বার্ষিক বনভোজন ২০২৬', cat:'বনভোজন'}
    ফাঁকা থাকলে "শীঘ্রই আসছে" দেখাবে। */
+/* ===== ইভেন্টের ছবি (স্বয়ংক্রিয়) =====
+   GitHub-এ gallery/<ফোল্ডার>/ এর ভেতরে ছবি আপলোড করলেই গ্যালারিতে নিজে থেকে আসবে, কোড বদলাতে হবে না।
+   নতুন ইভেন্টের জন্য শুধু নিচের তালিকায় এক লাইন যোগ করুন: ['ফোল্ডারের নাম','গ্যালারিতে যে নামে দেখাবে'] */
+const GALLERY_REPO = 'Faisal2010-byte/kakshiyali-du';
+const ALBUMS = [
+  ['committee','কমিটি অনুমোদন ২০২৬'],
+  ['fol-utsob','ফল উৎসব ২০২৬'],
+  ['picnic','বার্ষিক বনভোজন ও মিলনমেলা'],
+  ['cricket','প্রীতি ক্রিকেট ম্যাচ'],
+  ['meeting','মাসিক সাধারণ সভা'],
+  ['nobinboron','নবীনবরণ ও ক্যারিয়ার আড্ডা']
+];
+/* হাতে লিখতে চাইলে এখানেও দেওয়া যায়: {src:'gallery/x.jpg', cap:'ক্যাপশন', cat:'ইভেন্টের নাম'} */
 const GALLERY = [
 ];
 
@@ -758,7 +772,7 @@ const COMMITTEE = [
   {cat:'wings', title:'ছাত্র কল্যাণ বিষয়ক সম্পাদক', people:[['ছাত্র কল্যাণ বিষয়ক সম্পাদক','মো. মুতাসিম বিল্লাহ','photos/mutasim-billah.jpg'],['উপ-ছাত্র কল্যাণ বিষয়ক সম্পাদক','আনোয়ার','photos/anwar.jpg']]},
   {cat:'wings', title:'সাহিত্য সম্পাদক', people:[['সাহিত্য সম্পাদক','আসিফ সরদার','photos/asif-sardar.jpg'],['উপ-সাহিত্য সম্পাদক','মোছা. রুবিনা পারভীন','photos/rubina-parvin.jpg']]},
   {cat:'wings', title:'সংস্কৃতি, ক্রীড়া, আপ্যায়ন ও ত্রাণ', people:[['সংস্কৃতি বিষয়ক সম্পাদক','শুভ্র ঘোষ','photos/shuvro-ghosh.jpg'],['ক্রীড়া বিষয়ক সম্পাদক','আল-আমিন','photos/al-amin-education.jpg'],['আপ্যায়ন বিষয়ক সম্পাদক','সামি মাহির','photos/sami-mahir.jpg'],['ত্রাণ ও দুর্যোগ বিষয়ক সম্পাদক','মাহফুজুর রহমান','photos/mahfuzur-rahman.jpg']]},
-  {cat:'members', title:'কার্যকরি সদস্য', wide:true, cols:true, people:[['','সুমাইয়া আফরিন','photos/sumaiya-afrin.jpg'],['','শাফিনুর রহমান','photos/shafinur-rahman.jpg'],['','মো. আনোয়ারুস শাহাদাত','photos/anwarus-shahadat.jpg'],['','জয় কুণ্ডু','photos/joy-kundu.jpg'],['','মৃন্ময় ঘোষ','photos/mrinmoy-ghosh.jpg'],['','শুভ্রজিৎ অধিকারী','photos/shubhrajit-adhikari.jpg'],['','তৌফিক আহমেদ দ্বীপ','photos/toufiq-dip.jpg'],['','ইমরান হাসান','photos/imran-hasan.jpg']]}
+  {cat:'members', title:'কার্যকরি সদস্য', wide:true, cols:true, people:[['','সুমাইয়া আফরিন','photos/sumaiya-afrin.jpg'],['','শাফিনুর রহমান','photos/shafinur-rahman.jpg'],['','মো. আনোয়ারুস শাহাদাত','photos/anwarus-shahadat.jpg'],['','মারিয়া মুস্তাকিম মেধা','photos/maria-medha.jpg'],['','জয় কুণ্ডু','photos/joy-kundu.jpg'],['','মৃন্ময় ঘোষ','photos/mrinmoy-ghosh.jpg'],['','শুভ্রজিৎ অধিকারী','photos/shubhrajit-adhikari.jpg'],['','তৌফিক আহমেদ দ্বীপ','photos/toufiq-dip.jpg'],['','ইমরান হাসান','photos/imran-hasan.jpg']]}
 ];
 const FILTERS = [['all','সব পদ'],['leadership','সভাপতি ও সাধারণ সম্পাদক'],['secretaries','যুগ্ম, সাংগঠনিক, অর্থ ও দপ্তর'],['wings','বিষয়ভিত্তিক সম্পাদক'],['members','কার্যকরি সদস্য']];
 
@@ -978,8 +992,11 @@ $('#archive-grid').innerHTML = ARCHIVE.length ? ARCHIVE.map((a,i) => `
 
 /* ---------- gallery + lightbox ---------- */
 let gCat = 'all', gShown = [], gIdx = 0;
-const cats = [...new Set(GALLERY.map(g => g.cat).filter(Boolean))];
-$('#gallery-filters').innerHTML = cats.length ? ['all',...cats].map(c => `<button class="filter-btn ${c==='all'?'active':''}" data-gcat="${esc(c)}">${c==='all'?'সব ছবি':esc(c)}</button>`).join('') : '';
+function renderGalleryFilters() {
+  const cats = [...new Set(GALLERY.map(g => g.cat).filter(Boolean))];
+  $('#gallery-filters').innerHTML = cats.length ? ['all',...cats].map(c => `<button class="filter-btn ${c===gCat?'active':''}" data-gcat="${esc(c)}">${c==='all'?'সব ছবি':esc(c)}</button>`).join('') : '';
+}
+renderGalleryFilters();
 function renderGallery() {
   gShown = GALLERY.filter(g => gCat === 'all' || g.cat === gCat);
   $('#gallery-grid').innerHTML = GALLERY.length ? gShown.map((g,i) => `
@@ -1005,6 +1022,22 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') openLB(gIdx + 1);
 });
 renderGallery();
+/* GitHub থেকে অ্যালবামের ছবির তালিকা আনে (ব্যর্থ হলে চুপচাপ বাদ যায়) */
+ALBUMS.forEach(([folder,title]) => {
+  const key = 'album:'+folder;
+  const add = files => {
+    files.filter(f => /\.(jpe?g|png|webp|jfif|gif)$/i.test(f)).sort().forEach(f => GALLERY.push({src:`gallery/${folder}/${f}`, cap:title, cat:title}));
+    renderGalleryFilters(); renderGallery();
+  };
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem(key)); } catch(e) {}
+  if (cached) return add(cached);
+  fetch(`https://api.github.com/repos/${GALLERY_REPO}/contents/gallery/${folder}`)
+    .then(r => r.ok ? r.json() : []).then(list => {
+      const files = (Array.isArray(list) ? list : []).filter(x => x.type === 'file').map(x => x.name);
+      try { sessionStorage.setItem(key, JSON.stringify(files)); } catch(e) {}
+      add(files);
+    }).catch(() => {});
+});
 
 /* ---------- advisors + seniors (ক্লিক করলে খোলে) ---------- */
 let seniors = SENIORS;
