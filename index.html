@@ -1481,13 +1481,13 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
 });
 </script>
-<!-- ====== হ্যাপি নিউ ইয়ার ২০২৭ অ্যানিমেশন (প্রিমিয়াম ব্যানার + সাউন্ড + ডেট লক) ====== -->
+<!-- ====== হ্যাপি নিউ ইয়ার ২০২৭ অ্যানিমেশন (প্রিমিয়াম ব্যানার + ম্যানুয়াল সাউন্ড বাটন + ডেট লক) ====== -->
 <style>
   #ny27-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
   #ny27-banner{
     position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-140%);
-    z-index:9999;display:flex;align-items:center;gap:14px;
-    padding:12px 20px;border-radius:16px;
+    z-index:9999;display:flex;align-items:center;gap:12px;
+    padding:12px 18px;border-radius:16px;
     background:linear-gradient(135deg,#07192f,#0b2942 60%,#0f766e);
     color:#fff;border:1px solid rgba(230,189,104,.65);
     box-shadow:0 20px 45px -15px rgba(0,0,0,.65);
@@ -1497,11 +1497,12 @@ themeBtn.addEventListener('click', () => {
   }
   #ny27-banner.show{transform:translateX(-50%) translateY(0)}
   #ny27-banner b{color:#f1d28a;font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:1.1rem}
-  #ny27-close{
+  .ny27-btn{
     background:rgba(255,255,255,.12);color:#fff;border:0;width:28px;height:28px;
-    border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center;flex-shrink:0
+    border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center;flex-shrink:0;
+    transition:background .2s ease;
   }
-  #ny27-close:hover{background:rgba(255,255,255,.25)}
+  .ny27-btn:hover{background:rgba(255,255,255,.25)}
 </style>
 
 <canvas id="ny27-canvas" aria-hidden="true"></canvas>
@@ -1511,7 +1512,10 @@ themeBtn.addEventListener('click', () => {
     <b>শুভ নববর্ষ ২০২৭!</b>
     <div style="font-size:.82rem;opacity:.88">কাঁকশিয়ালী পরিবারের পক্ষ থেকে নতুন বছরের শুভেচ্ছা</div>
   </div>
-  <button id="ny27-close" type="button" aria-label="বন্ধ করুন">✕</button>
+  <div style="display:flex;align-items:center;gap:6px;margin-left:4px">
+    <button id="ny27-sound" class="ny27-btn" type="button" aria-label="সাউন্ড চালু/বন্ধ করুন" title="সাউন্ড চালু করুন">🔇</button>
+    <button id="ny27-close" class="ny27-btn" type="button" aria-label="বন্ধ করুন" title="বন্ধ করুন">✕</button>
+  </div>
 </div>
 
 <script>
@@ -1533,12 +1537,15 @@ themeBtn.addEventListener('click', () => {
   const cv = document.getElementById('ny27-canvas');
   const cx = cv.getContext('2d');
   const banner = document.getElementById('ny27-banner');
+  const soundBtn = document.getElementById('ny27-sound');
   let W, H, raf, running = true;
   const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
   resize(); addEventListener('resize', resize);
 
   // সাউন্ড সিস্টেম (বাজি ফোটার সাউন্ড)
   let audioCtx;
+  let soundEnabled = false;
+
   function initAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1550,6 +1557,7 @@ themeBtn.addEventListener('click', () => {
   }
 
   function playBoomSound() {
+    if (!soundEnabled) return;
     try {
       initAudio();
       if (!audioCtx || audioCtx.state !== 'running') return;
@@ -1579,15 +1587,19 @@ themeBtn.addEventListener('click', () => {
     } catch (e) {}
   }
 
-  // অটো সাউন্ড আনলক (মাইক আইকন ছাড়াই)
-  const unlockEvents = ['click', 'touchstart', 'keydown', 'scroll'];
-  function unlockAudio() {
-    if (!running) return;
-    initAudio();
-    playBoomSound();
-    unlockEvents.forEach(ev => document.removeEventListener(ev, unlockAudio));
-  }
-  unlockEvents.forEach(ev => document.addEventListener(ev, unlockAudio, { once: true, passive: true }));
+  // ছোট স্পিকার বাটনে ক্লিক করে সাউন্ড চালু/বন্ধ
+  soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    if (soundEnabled) {
+      initAudio();
+      soundBtn.textContent = '🔊';
+      soundBtn.title = 'সাউন্ড বন্ধ করুন';
+      playBoomSound(); // ক্লিক করার সাথে সাথেই একবার সাউন্ড শোনাবে
+    } else {
+      soundBtn.textContent = '🔇';
+      soundBtn.title = 'সাউন্ড চালু করুন';
+    }
+  });
 
   const colors = ['#f1d28a', '#2dd4bf', '#fb7185', '#60a5fa', '#a78bfa', '#facc15', '#34d399', '#ffffff'];
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -1684,7 +1696,6 @@ themeBtn.addEventListener('click', () => {
   function cleanup() {
     running = false;
     cancelAnimationFrame(raf);
-    unlockEvents.forEach(ev => document.removeEventListener(ev, unlockAudio));
     cv.remove();
     banner.classList.remove('show');
     setTimeout(() => banner.remove(), 700);
