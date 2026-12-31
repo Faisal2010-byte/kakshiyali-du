@@ -1481,125 +1481,221 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
 });
 </script>
- <!-- নিচের পুরো কোডটুকু </body> এর ঠিক উপরে বসান -->
+<!-- ====== হ্যাপি নিউ ইয়ার ২০২৭ অ্যানিমেশন (প্রিমিয়াম ব্যানার + সাউন্ড + ডেট লক) ====== -->
 <style>
-    #ny-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 999999; }
-    #ny-banner { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #ff007f, #ff8c00, #ffd700); color: #fff; padding: 15px 30px; border-radius: 50px; font-family: sans-serif; font-size: 22px; font-weight: bold; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000000; text-align: center; display: none; animation: popIn 0.8s ease-out forwards; pointer-events: none; }
-    @keyframes popIn { 0% { transform: translate(-50%, -100px) scale(0.5); opacity: 0; } 100% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+  #ny27-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+  #ny27-banner{
+    position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-140%);
+    z-index:9999;display:flex;align-items:center;gap:14px;
+    padding:12px 20px;border-radius:16px;
+    background:linear-gradient(135deg,#07192f,#0b2942 60%,#0f766e);
+    color:#fff;border:1px solid rgba(230,189,104,.65);
+    box-shadow:0 20px 45px -15px rgba(0,0,0,.65);
+    font-family:'Hind Siliguri',sans-serif;
+    transition:transform .7s cubic-bezier(.22,.8,.3,1);
+    max-width:92vw;
+  }
+  #ny27-banner.show{transform:translateX(-50%) translateY(0)}
+  #ny27-banner b{color:#f1d28a;font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:1.1rem}
+  #ny27-close{
+    background:rgba(255,255,255,.12);color:#fff;border:0;width:28px;height:28px;
+    border-radius:8px;cursor:pointer;font-size:14px;display:grid;place-items:center;flex-shrink:0
+  }
+  #ny27-close:hover{background:rgba(255,255,255,.25)}
 </style>
-<div id="ny-banner">🎉 Happy New Year 2027! 🎉</div>
-<canvas id="ny-canvas"></canvas>
+
+<canvas id="ny27-canvas" aria-hidden="true"></canvas>
+<div id="ny27-banner" role="status" aria-live="polite">
+  <span style="font-size:1.5rem">🎉</span>
+  <div>
+    <b>শুভ নববর্ষ ২০২৭!</b>
+    <div style="font-size:.82rem;opacity:.88">কাঁকশিয়ালী পরিবারের পক্ষ থেকে নতুন বছরের শুভেচ্ছা</div>
+  </div>
+  <button id="ny27-close" type="button" aria-label="বন্ধ করুন">✕</button>
+</div>
+
 <script>
-    (function() {
-        const now = new Date();
-        const startDate = new Date('2026-12-31T00:00:00');
-        const endDate = new Date('2027-01-01T23:59:59');
-        if (now < startDate || now > endDate) return;
+(() => {
+  // তারিখ চেক: শুধুমাত্র ৩১ ডিসেম্বর ২০২৬ থেকে ১ জানুয়ারি ২০২৭ পর্যন্ত চলবে
+  const nowDate = new Date();
+  const startDate = new Date('2026-12-31T00:00:00');
+  const endDate = new Date('2027-01-01T23:59:59');
+  if (nowDate < startDate || nowDate > endDate) {
+    const b = document.getElementById('ny27-banner');
+    const c = document.getElementById('ny27-canvas');
+    if (b) b.remove();
+    if (c) c.remove();
+    return;
+  }
 
-        const banner = document.getElementById('ny-banner');
-        banner.style.display = 'block';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        const canvas = document.getElementById('ny-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
+  const cv = document.getElementById('ny27-canvas');
+  const cx = cv.getContext('2d');
+  const banner = document.getElementById('ny27-banner');
+  let W, H, raf, running = true;
+  const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  resize(); addEventListener('resize', resize);
 
-        let audioCtx;
-        function playFireworkSound() {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const duration = 0.5;
-                const bufferSize = audioCtx.sampleRate * duration;
-                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.1));
-                const noise = audioCtx.createBufferSource();
-                noise.buffer = buffer;
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
-                filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + duration);
-                const gain = audioCtx.createGain();
-                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(audioCtx.destination);
-                noise.start();
-            } catch (e) {}
-        }
+  // সাউন্ড সিস্টেম (বাজি ফোটার সাউন্ড)
+  let audioCtx;
+  function initAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
 
-        let soundPlayed = false, isRunning = true;
-        function triggerSound() {
-            if (!soundPlayed && isRunning) { playFireworkSound(); soundPlayed = true; }
-        }
-        window.addEventListener('load', triggerSound);
-        document.addEventListener('click', triggerSound, { once: true });
-        document.addEventListener('touchstart', triggerSound, { once: true });
+  function playBoomSound() {
+    try {
+      initAudio();
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      const duration = 0.45;
+      const bufferSize = audioCtx.sampleRate * duration;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.08));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
 
-        const particles = [];
-        const colors = ['#ff007f', '#ffd700', '#00e5ff', '#76ff03', '#ff3d00', '#d500f9', '#ffffff'];
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + duration);
 
-        function createFirework(x, y) {
-            for (let i = 0; i < 60; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 6 + 2;
-                particles.push({ type: 'spark', x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, color: colors[Math.floor(Math.random() * colors.length)], alpha: 1, size: Math.random() * 3 + 1.5, gravity: 0.08 });
-            }
-            playFireworkSound();
-        }
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
 
-        for (let i = 0; i < 80; i++) particles.push({ type: 'confetti', x: Math.random() * canvas.width, y: Math.random() * -canvas.height, vx: Math.random() * 3 - 1.5, vy: Math.random() * 4 + 2, color: colors[Math.floor(Math.random() * colors.length)], size: Math.random() * 8 + 4, angle: Math.random() * 360, spin: Math.random() * 10 - 5 });
-        for (let i = 0; i < 15; i++) particles.push({ type: 'balloon', x: Math.random() * canvas.width, y: canvas.height + Math.random() * 300, vx: Math.random() * 1 - 0.5, vy: -(Math.random() * 2 + 1.5), color: colors[Math.floor(Math.random() * colors.length)], radius: Math.random() * 15 + 15 });
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    } catch (e) {}
+  }
 
-        const fireworkInterval = setInterval(() => {
-            if (!isRunning) return;
-            createFirework(Math.random() * (canvas.width * 0.8) + canvas.width * 0.1, Math.random() * (canvas.height * 0.4) + canvas.height * 0.1);
-        }, 1200);
-        createFirework(canvas.width * 0.3, canvas.height * 0.3);
-        setTimeout(() => createFirework(canvas.width * 0.7, canvas.height * 0.25), 400);
+  // অটো সাউন্ড আনলক (মাইক আইকন ছাড়াই)
+  const unlockEvents = ['click', 'touchstart', 'keydown', 'scroll'];
+  function unlockAudio() {
+    if (!running) return;
+    initAudio();
+    playBoomSound();
+    unlockEvents.forEach(ev => document.removeEventListener(ev, unlockAudio));
+  }
+  unlockEvents.forEach(ev => document.addEventListener(ev, unlockAudio, { once: true, passive: true }));
 
-        let animationId;
-        function animate() {
-            if (!isRunning) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                if (p.type === 'spark') {
-                    p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.alpha -= 0.015;
-                    ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.fillStyle = p.color;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-                    if (p.alpha <= 0) particles.splice(i, 1);
-                } else if (p.type === 'confetti') {
-                    p.x += p.vx; p.y += p.vy; p.angle += p.spin;
-                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle * Math.PI / 180);
-                    ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
-                    if (p.y > canvas.height) { p.y = -20; p.x = Math.random() * canvas.width; }
-                } else if (p.type === 'balloon') {
-                    p.x += p.vx; p.y += p.vy;
-                    ctx.save(); ctx.fillStyle = p.color;
-                    ctx.beginPath(); ctx.ellipse(p.x, p.y, p.radius * 0.85, p.radius, 0, 0, Math.PI * 2); ctx.fill();
-                    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y + p.radius); ctx.quadraticCurveTo(p.x + 5, p.y + p.radius + 15, p.x - 5, p.y + p.radius + 30); ctx.stroke(); ctx.restore();
-                    if (p.y < -50) particles.splice(i, 1);
-                }
-            }
-            animationId = requestAnimationFrame(animate);
-        }
-        animate();
+  const colors = ['#f1d28a', '#2dd4bf', '#fb7185', '#60a5fa', '#a78bfa', '#facc15', '#34d399', '#ffffff'];
+  const rand = (a, b) => a + Math.random() * (b - a);
 
-        setTimeout(() => {
-            isRunning = false; clearInterval(fireworkInterval); cancelAnimationFrame(animationId);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            banner.style.transition = 'opacity 1s ease'; banner.style.opacity = '0';
-            setTimeout(() => { banner.style.display = 'none'; }, 1000);
-        }, 10000);
-    })();
+  // ১. বেলুন ও সুতা
+  const balloons = Array.from({length: 14}, () => ({
+    x: rand(30, W - 30), y: H + rand(40, H * 0.8),
+    r: rand(18, 28), vy: rand(1.4, 2.7), sway: rand(0, Math.PI * 2),
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  // ২. রঙিন কনফেটি ও সুতা (রিবন)
+  const confetti = Array.from({length: 90}, () => ({
+    x: rand(0, W), y: rand(-H * 0.6, -10),
+    w: rand(6, 11), h: rand(3, 6), ribbon: Math.random() < 0.35,
+    vy: rand(1.8, 3.8), vx: rand(-1.2, 1.2), rot: rand(0, 6.28), vr: rand(-0.1, 0.1),
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  // ৩. আতশবাজি (বাজি ফোটা)
+  const sparks = [];
+  function boom(x, y) {
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 42; i++) {
+      const ang = (Math.PI * 2 * i) / 42 + rand(-0.08, 0.08);
+      const spd = rand(1.5, 5.2);
+      sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, decay: rand(0.014, 0.026), color: col });
+    }
+    playBoomSound();
+  }
+
+  let start = performance.now();
+  let lastBoom = 0;
+
+  function draw() {
+    if (!running) return;
+    const now = performance.now();
+    const elapsed = (now - start) / 1000;
+    cx.clearRect(0, 0, W, H);
+
+    // প্রতি ~১ সেকেন্ড পরপর নতুন বাজি ও সাউন্ড (প্রথম ৮ সেকেন্ড)
+    if (elapsed < 8 && now - lastBoom > 900) {
+      boom(rand(W * 0.15, W * 0.85), rand(H * 0.12, H * 0.45));
+      lastBoom = now;
+    }
+
+    // আতশবাজির স্ফুলিঙ্গ আঁকা
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.vx *= 0.98; s.life -= s.decay;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      cx.globalAlpha = s.life;
+      cx.fillStyle = s.color;
+      cx.beginPath(); cx.arc(s.x, s.y, 2.6, 0, Math.PI * 2); cx.fill();
+    }
+    cx.globalAlpha = 1;
+
+    // বেলুন ও তার সুতা আঁকা
+    balloons.forEach(b => {
+      b.y -= b.vy; b.sway += 0.03;
+      const bx = b.x + Math.sin(b.sway) * 18;
+      cx.strokeStyle = 'rgba(255,255,255,0.65)';
+      cx.lineWidth = 1.3;
+      cx.beginPath();
+      cx.moveTo(bx, b.y + b.r * 1.15);
+      cx.quadraticCurveTo(bx + Math.sin(b.sway * 1.5) * 10, b.y + b.r * 2, bx, b.y + b.r * 2.9);
+      cx.stroke();
+      cx.fillStyle = b.color;
+      cx.beginPath(); cx.ellipse(bx, b.y, b.r * 0.85, b.r * 1.12, 0, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = 'rgba(255,255,255,0.35)';
+      cx.beginPath(); cx.ellipse(bx - b.r * 0.3, b.y - b.r * 0.4, b.r * 0.16, b.r * 0.32, -0.4, 0, Math.PI * 2); cx.fill();
+    });
+
+    // কনফেটি ও রঙিন সুতা আঁকা
+    confetti.forEach(c => {
+      c.x += c.vx; c.y += c.vy; c.rot += c.vr;
+      cx.save(); cx.translate(c.x, c.y); cx.rotate(c.rot);
+      cx.fillStyle = c.color;
+      if (c.ribbon) {
+        cx.fillRect(-c.w, -1.5, c.w * 2.4, 3);
+      } else {
+        cx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      }
+      cx.restore();
+    });
+
+    if (elapsed < 11) {
+      raf = requestAnimationFrame(draw);
+    } else {
+      cleanup();
+    }
+  }
+
+  function cleanup() {
+    running = false;
+    cancelAnimationFrame(raf);
+    unlockEvents.forEach(ev => document.removeEventListener(ev, unlockAudio));
+    cv.remove();
+    banner.classList.remove('show');
+    setTimeout(() => banner.remove(), 700);
+  }
+
+  document.getElementById('ny27-close').addEventListener('click', cleanup);
+  setTimeout(() => banner.classList.add('show'), 250);
+  boom(W * 0.3, H * 0.25); boom(W * 0.7, H * 0.28);
+  draw();
+})();
 </script>
+<!-- ====== হ্যাপি নিউ ইয়ার ২০২৭ অ্যানিমেশন শেষ ====== -->
 </body>
 </html>
